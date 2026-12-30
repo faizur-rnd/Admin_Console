@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADM CON — Component Showcase (DS-01 to DS-24)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="w-full p-2xl flex flex-col gap-3xl">
+
+    <!-- Showcase Header -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-lg pb-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div>
+        <div class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider mb-xs">ADM CON · Design System Source of Truth</div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Enterprise Component Library (DS-01 – DS-24)</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">
+          Complete reusable component showcase built on Navy/Blue authority tokens, Inter typography, and an 8px spatial grid.
+        </p>
+      </div>
+      <div class="inline-flex items-center p-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant gap-xs self-start">
+        <button type="button" id="btn-theme-light" onclick="setTheme(&#39;light&#39;)" class="px-md py-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Light</button>
+        <button type="button" id="btn-theme-dark" onclick="setTheme(&#39;dark&#39;)" class="px-md py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">Dark</button>
+      </div>
+    </header>
+
+    <!-- 1. Tokens Summary: Colors & Typography -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+      <div class="lg:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md">Color Tokens</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Light &amp; Dark Themes</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="h-12 rounded bg-primary-navy border border-light-outline-variant dark:border-dark-outline-variant"></div>
+            <span class="font-label text-label-sm">Primary Navy</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">#172554</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="h-12 rounded bg-light-primary dark:bg-dark-primary"></div>
+            <span class="font-label text-label-sm">Primary Blue</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">#2563EB</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="h-12 rounded bg-light-success-container dark:bg-dark-success-container border border-light-success dark:border-dark-success"></div>
+            <span class="font-label text-label-sm">Success</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">#16A34A</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="h-12 rounded bg-light-warning-container dark:bg-dark-warning-container border border-light-warning dark:border-dark-warning"></div>
+            <span class="font-label text-label-sm">Warning</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">#D97706</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="h-12 rounded bg-light-error-container dark:bg-dark-error-container border border-light-error dark:border-dark-error"></div>
+            <span class="font-label text-label-sm">Danger</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">#DC2626</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md">Typography Scale</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inter · 8px Grid</span>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <div class="font-display text-display-lg">Display 36px</div>
+          <div class="font-headline text-headline-lg">Page Title 24px</div>
+          <div class="font-headline text-headline-md">Section Heading 18px</div>
+          <div class="font-body text-body-md">Body text 14px — Clear enterprise hierarchy</div>
+          <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LABEL &amp; HELPER 12PX · METADATA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DS-01 Buttons, DS-02 Inputs, DS-03 Select & Multi-select, DS-08 Badges -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+      <!-- DS-01 & DS-08 -->
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-xl">
+        <div>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-xs">DS-01 · Buttons (Height 36px · Radius 8px)</div>
+          <div class="flex flex-wrap items-center gap-md mt-sm">
+            <button type="button" class="px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">Primary</button>
+            <button type="button" class="px-lg py-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Secondary</button>
+            <button type="button" class="px-md py-sm rounded text-light-primary dark:text-dark-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container">Tertiary</button>
+            <button type="button" class="px-lg py-sm rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-lg">Danger</button>
+            <button type="button" disabled class="px-lg py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg opacity-45 cursor-not-allowed">Disabled</button>
+          </div>
+        </div>
+
+        <div class="pt-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-xs">DS-08 · Status Badges &amp; DS-19 · User Avatars</div>
+          <div class="flex flex-wrap items-center justify-between gap-md mt-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="px-sm py-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Active</span>
+              <span class="px-sm py-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm">Pending</span>
+              <span class="px-sm py-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">Suspended</span>
+              <span class="px-sm py-xs rounded-full bg-light-info-container dark:bg-dark-info-container text-light-on-info-container dark:text-dark-on-info-container font-label text-label-sm">Synced</span>
+            </div>
+            <div class="flex items-center -space-x-2">
+              <span class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-2 border-light-surface-container-lowest dark:border-dark-surface-container-lowest flex items-center justify-center font-label text-label-sm">EV</span>
+              <span class="w-8 h-8 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border-2 border-light-surface-container-lowest dark:border-dark-surface-container-lowest flex items-center justify-center font-label text-label-sm">MC</span>
+              <span class="w-8 h-8 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container border-2 border-light-surface-container-lowest dark:border-dark-surface-container-lowest flex items-center justify-center font-label text-label-sm">+4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DS-02 & DS-03 -->
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+        <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-02 · Input Fields &amp; DS-03 · Select / Multi-Select</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <div class="flex flex-col gap-xs">
+            <label for="inp-org" class="font-label text-label-lg">Organization name</label>
+            <input id="inp-org" type="text" value="Meridian Global Corp" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-md py-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visible across tenant workspaces.</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="sel-role" class="font-label text-label-lg">Primary role</label>
+            <select id="sel-role" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-md py-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option>Organization Admin</option>
+              <option>Department Manager</option>
+              <option>Compliance Auditor</option>
+            </select>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Multi-select tags: Finance, Legal ×</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="inp-err" class="font-label text-label-lg">API Webhook URL (Error state)</label>
+          <input id="inp-err" type="url" value="http://insecure-endpoint" class="rounded border border-light-error dark:border-dark-error bg-light-surface-container-lowest dark:bg-dark-surface-container px-md py-sm font-body text-body-md focus:ring-1 focus:ring-light-error">
+          <span class="font-body text-body-sm text-light-error dark:text-dark-error">HTTPS is required for enterprise webhook endpoints.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DS-13 Sidebar, DS-14 Header, DS-12 Breadcrumb, DS-11 Tabs -->
+    <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden">
+      <div class="px-xl py-md bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-13 Sidebar · DS-14 Header · DS-12 Breadcrumb · DS-11 Tabs · DS-07 KPI Card</span>
+        <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">SHELL-01 Architecture</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Mini Sidebar -->
+        <aside class="md:col-span-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col gap-xs">
+          <div class="flex items-center gap-sm px-sm pb-md mb-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="w-7 h-7 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-sm">AC</span>
+            <span class="font-title text-title-md">ADM CON</span>
+          </div>
+          <div class="px-md py-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px]">dashboard</span> Dashboard
+          </div>
+          <div class="px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px]">group</span> Users &amp; Access
+          </div>
+          <div class="px-md py-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px]">shield</span> Audit &amp; Security
+          </div>
+        </aside>
+
+        <!-- Mini Header + Tabs + KPI + Chart -->
+        <div class="md:col-span-9 p-xl flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span>Organization</span>
+              <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+              <span class="text-light-on-surface dark:text-dark-on-surface font-medium">Executive Overview</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="px-sm py-xs rounded bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm">⌘K Search</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant">notifications</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" class="pb-sm border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary">Overview</button>
+            <button type="button" class="pb-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Activity</button>
+            <button type="button" class="pb-sm font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Permissions</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <!-- DS-07 KPI Card -->
+            <div class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-07 · Active Workflows</span>
+              <div class="flex items-baseline justify-between">
+                <span class="font-display text-display-lg tabular-nums">114</span>
+                <span class="font-label text-label-sm text-light-on-success-container dark:text-dark-on-success-container bg-light-success-container dark:bg-dark-success-container px-sm py-xs rounded-full">+11.8%</span>
+              </div>
+            </div>
+            <!-- DS-20 Chart -->
+            <div class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-20 · Chart Sparkline</span>
+              <svg viewBox="0 0 240 56" class="w-full h-14">
+                <path d="M 4 44 L 48 36 L 96 40 L 144 20 L 192 24 L 236 8" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DS-06 Filter Bar, DS-04 Data Table, DS-05 Pagination -->
+    <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div>
+          <h2 class="font-headline text-headline-md">DS-04 Data Table · DS-06 Filter Bar · DS-05 Pagination</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <input type="search" placeholder="Filter records..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-md py-xs font-body text-body-sm">
+          <select class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-md py-xs font-body text-body-sm">
+            <option>All Departments</option>
+            <option>Finance</option>
+          </select>
+        </div>
+      </div>
+      <div class="border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <tr>
+              <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">User</th>
+              <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Role</th>
+              <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <tr>
+              <td class="px-lg py-md font-body text-body-md">Marcus Chen</td>
+              <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Organization Admin</td>
+              <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span>Showing 1–10 of 142 users</span>
+        <div class="flex items-center gap-xs">
+          <button type="button" class="px-sm py-xs rounded border border-light-outline-variant dark:border-dark-outline-variant">Prev</button>
+          <button type="button" class="px-sm py-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">1</button>
+          <button type="button" class="px-sm py-xs rounded border border-light-outline-variant dark:border-dark-outline-variant">2</button>
+          <button type="button" class="px-sm py-xs rounded border border-light-outline-variant dark:border-dark-outline-variant">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DS-15 Notifications, DS-16 Empty State, DS-17 Skeleton, DS-18 Alerts -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+      <!-- DS-18 Alert -->
+      <div class="p-lg rounded-lg bg-light-info-container dark:bg-dark-info-container border border-light-info dark:border-dark-info flex flex-col gap-xs">
+        <span class="font-label text-label-lg text-light-on-info-container dark:text-dark-on-info-container">DS-18 · Alert Banner</span>
+        <p class="font-body text-body-sm text-light-on-info-container dark:text-dark-on-info-container">Scheduled maintenance window begins Sunday 02:00 UTC.</p>
+      </div>
+      <!-- DS-15 Notification -->
+      <div class="p-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xs">
+        <span class="font-label text-label-lg">DS-15 · Notification</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Claire Dubois approved Q4 Vendor Policy · 4m ago</p>
+      </div>
+      <!-- DS-16 Empty State -->
+      <div class="p-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-dashed border-light-outline dark:border-dark-outline flex flex-col items-center text-center gap-xs">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant">inbox</span>
+        <span class="font-label text-label-lg">DS-16 · Empty State</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No pending items</span>
+      </div>
+      <!-- DS-17 Loading Skeleton -->
+      <div class="p-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-17 · Skeleton</span>
+        <div class="h-4 w-3/4 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+        <div class="h-3 w-1/2 rounded bg-light-surface-container dark:bg-dark-surface-container"></div>
+      </div>
+    </section>
+
+    <!-- 6. DS-21 File Upload, DS-22 Permission Selector, DS-23 Timeline, DS-24 Comments, DS-09 Modal & DS-10 Drawer -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+      <!-- DS-21 & DS-09/10 Triggers -->
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+        <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-21 File Upload · DS-09 Modal · DS-10 Drawer</div>
+        <div class="border border-dashed border-light-outline dark:border-dark-outline rounded-lg p-lg text-center flex flex-col items-center gap-xs bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary">upload_file</span>
+          <span class="font-label text-label-lg">Drop compliance PDF or CSV</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max 25 MB · Encrypted at rest</span>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" onclick="toggleEl(&#39;demo-modal&#39;)" class="px-md py-xs rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Preview DS-09 Modal</button>
+          <button type="button" onclick="toggleEl(&#39;demo-drawer&#39;)" class="px-md py-xs rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Preview DS-10 Drawer</button>
+        </div>
+      </div>
+
+      <!-- DS-22 Permission Selector -->
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-md">
+        <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-22 · Permission Selector Matrix</div>
+        <table class="w-full text-left font-body text-body-sm">
+          <thead>
+            <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <th class="py-xs">Module</th>
+              <th class="py-xs text-center">View</th>
+              <th class="py-xs text-center">Edit</th>
+              <th class="py-xs text-center">Approve</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <tr>
+              <td class="py-sm font-medium">Workflows</td>
+              <td class="py-sm text-center"><input type="checkbox" checked class="rounded text-light-primary"></td>
+              <td class="py-sm text-center"><input type="checkbox" checked class="rounded text-light-primary"></td>
+              <td class="py-sm text-center"><input type="checkbox" checked class="rounded text-light-primary"></td>
+            </tr>
+            <tr>
+              <td class="py-sm font-medium">Audit Logs</td>
+              <td class="py-sm text-center"><input type="checkbox" checked class="rounded text-light-primary"></td>
+              <td class="py-sm text-center"><input type="checkbox" class="rounded text-light-primary"></td>
+              <td class="py-sm text-center"><input type="checkbox" class="rounded text-light-primary"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- DS-23 Timeline & DS-24 Comments -->
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl flex flex-col gap-md">
+        <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DS-23 Timeline · DS-24 Comments Panel</div>
+        <div class="flex flex-col gap-sm border-l-2 border-light-outline-variant dark:border-dark-outline-variant pl-md">
+          <div>
+            <div class="font-label text-label-sm">Policy Updated</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Elena Vance · 10:14 UTC</div>
+          </div>
+          <div>
+            <div class="font-label text-label-sm">Comment Added</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">&#34;Verified against SOC 2 controls.&#34; — Marcus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- DS-09 Confirmation Modal Preview -->
+  <div id="demo-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/50 flex items-center justify-center p-lg">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-xl max-w-md w-full flex flex-col gap-lg">
+      <h3 class="font-headline text-headline-md">DS-09 · Confirm Role Revocation</h3>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Revoking Organization Admin privileges will immediately terminate active elevated sessions.</p>
+      <div class="flex justify-end gap-sm">
+        <button type="button" onclick="toggleEl(&#39;demo-modal&#39;)" class="px-lg py-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="toggleEl(&#39;demo-modal&#39;)" class="px-lg py-sm rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-lg">Revoke access</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DS-10 Side Drawer Preview -->
+  <div id="demo-drawer" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex justify-end">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-l border-light-outline-variant dark:border-dark-outline-variant w-full max-w-sm p-xl flex flex-col justify-between">
+      <div class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-headline-md">DS-10 · Record Inspector</h3>
+          <button type="button" onclick="toggleEl(&#39;demo-drawer&#39;)" aria-label="Close drawer" class="p-xs rounded border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Slide-over detail drawer for inspecting user permissions, audit events, or approval metadata without leaving the list.</p>
+      </div>
+      <button type="button" onclick="toggleEl(&#39;demo-drawer&#39;)" class="w-full py-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Done</button>
+    </div>
+  </div>
+
+  <script>
+    function setTheme(mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      document.documentElement.classList.toggle('light', mode === 'light');
+      const lightBtn = document.getElementById('btn-theme-light');
+      const darkBtn = document.getElementById('btn-theme-dark');
+      const activeCls = 'px-md py-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg';
+      const inactiveCls = 'px-md py-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg';
+      lightBtn.className = mode === 'light' ? activeCls : inactiveCls;
+      darkBtn.className = mode === 'dark' ? activeCls : inactiveCls;
+    }
+
+    function toggleEl(id) {
+      const el = document.getElementById(id);
+      el.hidden = !el.hidden;
+    }
+  </script>
+
+
+</body></html>

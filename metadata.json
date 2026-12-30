@@ -1,0 +1,6 @@
+{
+  "name": "ADM CON — Enterprise Admin Console",
+  "description": "Multi-tenant enterprise governance platform featuring executive dashboards, analytics and scheduled reports, IAM user directory, RBAC permission matrix, organization hierarchy administration, and a complete component showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

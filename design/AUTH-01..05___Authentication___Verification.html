@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTH-01..05 · Authentication &amp; Verification — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Brand Panel (Enterprise Trust Anchor) -->
+    <aside class="lg:w-5/12 bg-primary-navy text-light-on-primary p-2xl lg:p-4xl flex flex-col justify-between gap-2xl">
+      <div class="flex items-center gap-md">
+        <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-lg" data-design-text-token="label-lg">AC</span>
+        <div>
+          <div class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">ADM CON</div>
+          <div class="font-mono text-mono-sm text-light-inverse-primary" data-design-text-token="mono-sm">Enterprise Business Platform</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-lg max-w-md">
+        <h1 class="font-display text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">Unified enterprise operations, governed by design.</h1>
+        <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">
+          Multi-tenant organization control, role-based permissions, automated approvals, and audit-ready compliance in one connected workspace.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg font-label text-label-sm text-light-primary-container">
+        <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>SOC 2 Type II</span>
+        <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>SAML 2.0 &amp; OIDC SSO</span>
+        <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">phonelink_lock</span>Hardware &amp; TOTP MFA</span>
+      </div>
+    </aside>
+
+    <!-- Right Interactive Auth Workspace -->
+    <main class="flex-1 flex flex-col justify-between p-lg sm:p-2xl lg:p-4xl bg-light-surface">
+      <!-- Flow Switcher Bar (Connects AUTH-01 through AUTH-05) -->
+      <div class="flex flex-wrap items-center justify-between gap-md pb-lg border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Authentication screens">
+          <button type="button" onclick="showAuth(&#39;auth-01&#39;, this)" class="auth-tab px-md py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">AUTH-01 Login</button>
+          <button type="button" onclick="showAuth(&#39;auth-02&#39;, this)" class="auth-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">AUTH-02 Forgot</button>
+          <button type="button" onclick="showAuth(&#39;auth-03&#39;, this)" class="auth-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">AUTH-03 Reset</button>
+          <button type="button" onclick="showAuth(&#39;auth-04&#39;, this)" class="auth-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">AUTH-04 Verify Email</button>
+          <button type="button" onclick="showAuth(&#39;auth-05&#39;, this)" class="auth-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">AUTH-05 MFA</button>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" id="auth-screen-badge">AUTH-01</span>
+      </div>
+
+      <!-- Centered Auth Card -->
+      <div class="my-auto py-2xl flex justify-center">
+        <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-2xl flex flex-col gap-xl">
+
+          <!-- AUTH-01: Login -->
+          <section id="auth-01" class="auth-panel flex flex-col gap-lg">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Sign in to ADM CON</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-xs" data-design-text-token="body-sm">Enter your enterprise credentials to access your workspace.</p>
+            </div>
+
+            <div id="login-error" hidden class="p-md rounded bg-light-error-container text-light-on-error-container font-body text-body-sm" role="alert">
+              Please enter a valid work email and password (minimum 8 characters).
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="login-email" class="font-label text-label-lg text-light-on-surface">Work email</label>
+                <input id="login-email" type="email" value="elena.vance@meridian.io" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-md py-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="login-pass" class="font-label text-label-lg text-light-on-surface">Password</label>
+                  <button type="button" onclick="showAuth(&#39;auth-02&#39;)" class="font-label text-label-sm text-light-primary hover:underline">Forgot password?</button>
+                </div>
+                <div class="relative">
+                  <input id="login-pass" type="password" value="••••••••••••" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-md pr-2xl py-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <button type="button" onclick="togglePass(&#39;login-pass&#39;, this)" aria-label="Toggle password visibility" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-sm font-body text-body-sm text-light-on-surface-variant">
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                Keep me signed in on this device for 14 days
+              </label>
+
+              <button id="login-btn" type="submit" class="w-full py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                Sign in
+              </button>
+            </form>
+
+            <div class="relative flex items-center py-xs">
+              <div class="flex-grow border-t border-light-outline-variant"></div>
+              <span class="px-md font-label text-label-sm text-light-on-surface-variant">Or continue with SSO</span>
+              <div class="flex-grow border-t border-light-outline-variant"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-md">
+              <button type="button" onclick="showAuth(&#39;auth-05&#39;)" class="py-sm px-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg hover:bg-light-surface">Microsoft Entra</button>
+              <button type="button" onclick="showAuth(&#39;auth-05&#39;)" class="py-sm px-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg hover:bg-light-surface">Okta SAML</button>
+            </div>
+          </section>
+
+          <!-- AUTH-02: Forgot Password -->
+          <section id="auth-02" hidden class="auth-panel flex flex-col gap-lg">
+            <div>
+              <h2 class="font-headline text-headline-lg">Reset your password</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Enter your organization email and we will send a time-limited recovery link.</p>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="forgot-email" class="font-label text-label-lg">Work email</label>
+              <input id="forgot-email" type="email" value="elena.vance@meridian.io" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+            </div>
+            <button type="button" onclick="showAuth(&#39;auth-03&#39;)" class="w-full py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Send recovery link</button>
+            <button type="button" onclick="showAuth(&#39;auth-01&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-center">Back to sign in</button>
+          </section>
+
+          <!-- AUTH-03: Reset Password -->
+          <section id="auth-03" hidden class="auth-panel flex flex-col gap-lg">
+            <div>
+              <h2 class="font-headline text-headline-lg">Create new password</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Must be at least 12 characters with uppercase, number, and symbol.</p>
+            </div>
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="reset-p1" class="font-label text-label-lg">New password</label>
+                <input id="reset-p1" type="password" value="••••••••••••" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="reset-p2" class="font-label text-label-lg">Confirm password</label>
+                <input id="reset-p2" type="password" value="••••••••••••" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+              </div>
+            </div>
+            <button type="button" onclick="showAuth(&#39;auth-04&#39;)" class="w-full py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Update password</button>
+          </section>
+
+          <!-- AUTH-04: Email Verification -->
+          <section id="auth-04" hidden class="auth-panel flex flex-col gap-lg text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">mark_email_read</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-lg">Verify your email</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">We sent a 6-digit verification code to <span class="font-medium text-light-on-surface">elena.vance@meridian.io</span>.</p>
+            </div>
+            <div class="flex justify-center gap-sm">
+              <input type="text" maxlength="1" value="4" aria-label="Digit 1" class="w-10 h-11 text-center rounded border border-light-outline-variant font-mono text-title-md">
+              <input type="text" maxlength="1" value="8" aria-label="Digit 2" class="w-10 h-11 text-center rounded border border-light-outline-variant font-mono text-title-md">
+              <input type="text" maxlength="1" value="2" aria-label="Digit 3" class="w-10 h-11 text-center rounded border border-light-outline-variant font-mono text-title-md">
+              <input type="text" maxlength="1" value="9" aria-label="Digit 4" class="w-10 h-11 text-center rounded border border-light-outline-variant font-mono text-title-md">
+              <input type="text" maxlength="1" value="1" aria-label="Digit 5" class="w-10 h-11 text-center rounded border border-light-outline-variant font-mono text-title-md">
+              <input type="text" maxlength="1" value="6" aria-label="Digit 6" class="w-10 h-11 text-center rounded border border-light-outline-variant font-mono text-title-md">
+            </div>
+            <button type="button" onclick="showAuth(&#39;auth-05&#39;)" class="w-full py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Verify email</button>
+          </section>
+
+          <!-- AUTH-05: MFA Verification -->
+          <section id="auth-05" hidden class="auth-panel flex flex-col gap-lg">
+            <div>
+              <h2 class="font-headline text-headline-lg">Two-factor authentication</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Enter the 6-digit code from your authenticator app to finish signing in.</p>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="mfa-code" class="font-label text-label-lg">One-time passcode</label>
+              <input id="mfa-code" type="text" value="849 201" class="rounded border border-light-outline-variant px-md py-sm font-mono text-title-md tracking-widest text-center">
+            </div>
+            <div id="mfa-success" hidden class="p-md rounded bg-light-success-container text-light-on-success-container font-body text-body-sm">
+              MFA verified. Redirecting to Meridian Global HQ...
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;mfa-success&#39;).hidden = false" class="w-full py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Verify &amp; continue</button>
+          </section>
+
+        </div>
+      </div>
+
+      <footer class="pt-lg border-t border-light-outline-variant flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+        <span>© 2026 ADM CON Enterprise</span>
+        <span>Security · Privacy · Status</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function showAuth(id, tabBtn) {
+      document.querySelectorAll('.auth-panel').forEach(p => p.hidden = true);
+      document.getElementById(id).hidden = false;
+      document.getElementById('auth-screen-badge').textContent = id.toUpperCase();
+      document.querySelectorAll('.auth-tab').forEach(b => {
+        b.className = 'auth-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm';
+      });
+      if (tabBtn) {
+        tabBtn.className = 'auth-tab px-md py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm';
+      }
+    }
+
+    function togglePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      const err = document.getElementById('login-error');
+      if (!email.includes('@') || pass.length < 8) {
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+      const btn = document.getElementById('login-btn');
+      btn.textContent = 'Signing in...';
+      setTimeout(() => {
+        btn.textContent = 'Sign in';
+        showAuth('auth-05');
+      }, 300);
+    }
+  </script>
+
+
+</body></html>

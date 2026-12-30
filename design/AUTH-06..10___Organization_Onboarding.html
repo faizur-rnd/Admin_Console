@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTH-06..10 · Organization Onboarding — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Onboarding Top Bar -->
+    <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg lg:px-2xl flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <span class="w-8 h-8 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-lg">AC</span>
+        <span class="font-title text-title-md">ADM CON · Organization Setup</span>
+      </div>
+      <div class="flex items-center gap-md">
+        <span id="onb-badge" class="font-mono text-mono-sm text-light-on-surface-variant">AUTH-06 · Step 1 of 5</span>
+      </div>
+    </header>
+
+    <!-- Main Stepper + Wizard Card -->
+    <main class="flex-1 p-lg sm:p-2xl lg:p-4xl max-w-4xl w-full mx-auto flex flex-col gap-2xl">
+
+      <!-- Progress Stepper (AUTH-06..10) -->
+      <nav aria-label="Onboarding progress" class="grid grid-cols-2 sm:grid-cols-5 gap-sm">
+        <button type="button" onclick="goStep(1)" class="step-pill p-md rounded-lg border border-light-primary bg-light-primary-container text-left">
+          <div class="font-mono text-mono-sm text-light-on-primary-container">AUTH-06</div>
+          <div class="font-label text-label-lg text-light-on-primary-container">Organization</div>
+        </button>
+        <button type="button" onclick="goStep(2)" class="step-pill p-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left">
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">AUTH-07</div>
+          <div class="font-label text-label-lg text-light-on-surface">Workspace</div>
+        </button>
+        <button type="button" onclick="goStep(3)" class="step-pill p-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left">
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">AUTH-08</div>
+          <div class="font-label text-label-lg text-light-on-surface">Configuration</div>
+        </button>
+        <button type="button" onclick="goStep(4)" class="step-pill p-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left">
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">AUTH-09</div>
+          <div class="font-label text-label-lg text-light-on-surface">Invite Team</div>
+        </button>
+        <button type="button" onclick="goStep(5)" class="step-pill p-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left">
+          <div class="font-mono text-mono-sm text-light-on-surface-variant">AUTH-10</div>
+          <div class="font-label text-label-lg text-light-on-surface">Complete</div>
+        </button>
+      </nav>
+
+      <!-- Wizard Container -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-2xl flex flex-col gap-xl">
+
+        <!-- AUTH-06: Organization Registration -->
+        <section id="step-1" class="step-panel flex flex-col gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg">Register your organization</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Provide legal entity and primary administrator details to provision your tenant.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <div class="flex flex-col gap-xs">
+              <label for="org-name" class="font-label text-label-lg">Organization name</label>
+              <input id="org-name" type="text" value="Meridian Global Corp" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="org-domain" class="font-label text-label-lg">Primary domain</label>
+              <input id="org-domain" type="text" value="meridian.io" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="admin-name" class="font-label text-label-lg">Administrator full name</label>
+              <input id="admin-name" type="text" value="Elena Vance" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="org-region" class="font-label text-label-lg">Data residency region</label>
+              <select id="org-region" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+                <option>North America (US-East)</option>
+                <option>Europe (EU-Frankfurt)</option>
+                <option>Asia Pacific (SG)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end pt-md border-t border-light-outline-variant">
+            <button type="button" onclick="goStep(2)" class="px-xl py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Continue to workspace</button>
+          </div>
+        </section>
+
+        <!-- AUTH-07: Workspace Creation -->
+        <section id="step-2" hidden class="step-panel flex flex-col gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg">Create your first workspace</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Workspaces isolate business units, workflows, and permissions inside your tenant.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <div class="flex flex-col gap-xs">
+              <label for="ws-name" class="font-label text-label-lg">Workspace name</label>
+              <input id="ws-name" type="text" value="Meridian Global HQ" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="ws-tz" class="font-label text-label-lg">Default time zone</label>
+              <select id="ws-tz" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+                <option>UTC-05:00 Eastern Time</option>
+                <option>UTC+00:00 London</option>
+                <option>UTC+01:00 Berlin</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-between pt-md border-t border-light-outline-variant">
+            <button type="button" onclick="goStep(1)" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Back</button>
+            <button type="button" onclick="goStep(3)" class="px-xl py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Continue to setup</button>
+          </div>
+        </section>
+
+        <!-- AUTH-08: Initial Setup Wizard -->
+        <section id="step-3" hidden class="step-panel flex flex-col gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg">Initial configuration</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Enable core enterprise modules and security defaults for your workspace.</p>
+          </div>
+          <div class="flex flex-col gap-md">
+            <label class="p-lg rounded-lg border border-light-outline-variant flex items-center justify-between gap-md">
+              <div>
+                <div class="font-label text-label-lg">Enforce Two-Factor Authentication (MFA)</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Require TOTP or hardware security keys for all administrators.</div>
+              </div>
+              <input type="checkbox" checked class="rounded text-light-primary">
+            </label>
+            <label class="p-lg rounded-lg border border-light-outline-variant flex items-center justify-between gap-md">
+              <div>
+                <div class="font-label text-label-lg">Automated Approval Workflows</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Provision default procurement and role-elevation approval chains.</div>
+              </div>
+              <input type="checkbox" checked class="rounded text-light-primary">
+            </label>
+          </div>
+          <div class="flex justify-between pt-md border-t border-light-outline-variant">
+            <button type="button" onclick="goStep(2)" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Back</button>
+            <button type="button" onclick="goStep(4)" class="px-xl py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Continue to invitations</button>
+          </div>
+        </section>
+
+        <!-- AUTH-09: Invite Team Members -->
+        <section id="step-4" hidden class="step-panel flex flex-col gap-lg">
+          <div>
+            <h1 class="font-headline text-headline-lg">Invite team members</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Add colleagues and assign initial access roles. You can modify permissions anytime.</p>
+          </div>
+          <div class="flex flex-col gap-md">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <input type="email" value="marcus.chen@meridian.io" aria-label="Member 1 email" class="sm:col-span-2 rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+              <select aria-label="Member 1 role" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+                <option>Department Manager</option>
+                <option>Organization Admin</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <input type="email" value="claire.dubois@meridian.io" aria-label="Member 2 email" class="sm:col-span-2 rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+              <select aria-label="Member 2 role" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+                <option>Compliance Auditor</option>
+                <option>Standard Employee</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-between pt-md border-t border-light-outline-variant">
+            <button type="button" onclick="goStep(3)" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Back</button>
+            <button type="button" onclick="goStep(5)" class="px-xl py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Send invites &amp; finish</button>
+          </div>
+        </section>
+
+        <!-- AUTH-10: Onboarding Completion -->
+        <section id="step-5" hidden class="step-panel flex flex-col items-center text-center gap-lg py-xl">
+          <div class="w-14 h-14 rounded-full bg-light-success-container text-light-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-lg">Meridian Global HQ is ready</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-xs max-w-md">
+              Your multi-tenant organization, security defaults, and 2 team invitations have been provisioned.
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-md">
+            <button type="button" onclick="goStep(1)" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Review setup</button>
+            <button type="button" class="px-xl py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Launch ADM CON workspace</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const codes = ['AUTH-06', 'AUTH-07', 'AUTH-08', 'AUTH-09', 'AUTH-10'];
+    function goStep(n) {
+      document.querySelectorAll('.step-panel').forEach((p, idx) => {
+        p.hidden = (idx + 1 !== n);
+      });
+      document.getElementById('onb-badge').textContent = codes[n - 1] + ' · Step ' + n + ' of 5';
+      document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+        const active = (idx + 1 === n);
+        pill.className = active
+          ? 'step-pill p-md rounded-lg border border-light-primary bg-light-primary-container text-left'
+          : 'step-pill p-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-left';
+      });
+    }
+  </script>
+
+
+</body></html>

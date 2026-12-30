@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IAM-06..07 · Roles Directory &amp; Role Detail — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- SHELL-01 Sidebar -->
+        <div id="mobile-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+<aside class="fixed lg:static inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-screen transition-transform duration-200 overflow-y-auto" data-mobile-drawer="true">
+      <div>
+        <div class="h-16 px-lg flex items-center gap-md border-b border-light-outline-variant">
+          <span class="w-8 h-8 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-lg">AC</span>
+          <div>
+            <div class="font-title text-title-md text-light-on-surface">ADM CON</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant">Enterprise v4.2</div>
+          </div>
+          <button type="button" onclick="closeMobileNav()" aria-label="Close navigation drawer" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant ml-auto shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Main navigation" class="p-md flex flex-col gap-xs">
+          <a href="#dash" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#org" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Organization</span>
+          </a>
+          <a href="#iam" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>User Management</span>
+          </a>
+          <a href="#roles" class="flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Roles &amp; Permissions</span>
+          </a>
+          <a href="#audit" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">security</span>
+            <span>Audit &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hidden lg:flex items-center justify-between p-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Screen ID</span>
+        <span id="roles-screen-id" class="font-mono text-mono-sm text-light-primary">IAM-06</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="min-h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg lg:px-2xl py-sm flex flex-wrap items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-md min-w-0">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+          <select aria-label="Workspace" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-label text-label-lg">
+            <option>Meridian Global HQ</option>
+          </select>
+          <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-xs font-body text-body-sm text-light-on-surface-variant">
+            <span>Roles &amp; Permissions</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span id="roles-bc" class="font-label text-label-lg text-light-on-surface">Roles Directory</span>
+          </nav>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" onclick="openAssignUsersModal(&#39;Department Head&#39;)" class="px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-lg">Assign Role to Users</button>
+          <button type="button" onclick="openRoleDrawer(&#39;create&#39;)" class="px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>Create Role</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-lg lg:p-2xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Workflow Clarity Strip -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-xs">
+            <button type="button" onclick="switchRoleView(&#39;iam-06&#39;, &#39;IAM-06&#39;, &#39;Roles Directory&#39;, this)" class="r-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">IAM-06 Roles Listing</button>
+            <button type="button" onclick="switchRoleView(&#39;iam-07&#39;, &#39;IAM-07&#39;, &#39;Role Detail · Department Head&#39;, this)" class="r-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">IAM-07 Role Detail</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-md font-body text-body-sm text-light-on-surface-variant">
+            <span><strong class="text-light-on-surface">1. Create</strong> role definition</span>
+            <span aria-hidden="true">·</span>
+            <span><strong class="text-light-on-surface">2. Configure</strong> matrix permissions</span>
+            <span aria-hidden="true">·</span>
+            <span><strong class="text-light-on-surface">3. Assign</strong> to users &amp; groups</span>
+          </div>
+        </section>
+
+        <!-- IAM-06: Roles Listing -->
+        <section id="iam-06" class="r-panel flex flex-col gap-xl">
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-lg">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg">
+              <div class="font-label text-label-sm text-light-on-surface-variant">Total Roles</div>
+              <div class="font-headline text-headline-lg mt-xs tabular-nums">12</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-xs">5 System · 7 Custom</div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg">
+              <div class="font-label text-label-sm text-light-on-surface-variant">Role Assignments</div>
+              <div class="font-headline text-headline-lg mt-xs tabular-nums">1,410</div>
+              <div class="font-body text-body-sm text-light-on-success-container mt-xs">Direct &amp; group-inherited</div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg">
+              <div class="font-label text-label-sm text-light-on-surface-variant">Access Groups</div>
+              <div class="font-headline text-headline-lg mt-xs tabular-nums">8</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-xs">Bundled role policies</div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg">
+              <div class="font-label text-label-sm text-light-on-surface-variant">Privileged Admins</div>
+              <div class="font-headline text-headline-lg mt-xs tabular-nums">14</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-xs">MFA enforced</div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+            <div class="relative flex-1 min-w-[220px] max-w-md">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="role-search" type="search" oninput="filterRoles()" placeholder="Search roles or descriptions..." class="w-full pl-9 pr-md py-xs rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <select id="role-type-filter" aria-label="Filter by role type" onchange="filterRoles()" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-body text-body-sm">
+                <option value="all">All Role Types</option>
+                <option value="System">System Roles</option>
+                <option value="Custom">Custom Roles</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Roles Table -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Role &amp; Description</th>
+                    <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Type</th>
+                    <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Inherits From</th>
+                    <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Assigned Users</th>
+                    <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="role-row hover:bg-light-surface" data-name="Org Admin" data-type="System">
+                    <td class="px-lg py-md">
+                      <button type="button" onclick="inspectRole(&#39;Org Admin&#39;, &#39;System&#39;, &#39;None (Root)&#39;, &#39;14&#39;, &#39;Full administrative control across organization, billing, and security policies.&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-left">Org Admin</button>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">Full administrative control across organization, billing, and security policies.</div>
+                    </td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">System</span></td>
+                    <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">—</td>
+                    <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">14</td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openAssignUsersModal(&#39;Org Admin&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Assign</button>
+                        <button type="button" onclick="inspectRole(&#39;Org Admin&#39;, &#39;System&#39;, &#39;None (Root)&#39;, &#39;14&#39;, &#39;Full administrative control across organization, billing, and security policies.&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Detail</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="role-row hover:bg-light-surface" data-name="Department Head" data-type="System">
+                    <td class="px-lg py-md">
+                      <button type="button" onclick="inspectRole(&#39;Department Head&#39;, &#39;System&#39;, &#39;Standard Member&#39;, &#39;38&#39;, &#39;Manage assigned department teams, approve workflows, and view department reports.&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-left">Department Head</button>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">Manage assigned department teams, approve workflows, and view department reports.</div>
+                    </td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">System</span></td>
+                    <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">Standard Member</td>
+                    <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">38</td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openAssignUsersModal(&#39;Department Head&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Assign</button>
+                        <button type="button" onclick="openRoleDrawer(&#39;edit&#39;, &#39;Department Head&#39;, &#39;System&#39;, &#39;Standard Member&#39;, &#39;Manage assigned department teams, approve workflows, and view department reports.&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="role-row hover:bg-light-surface" data-name="Vendor Risk Auditor" data-type="Custom">
+                    <td class="px-lg py-md">
+                      <button type="button" onclick="inspectRole(&#39;Vendor Risk Auditor&#39;, &#39;Custom&#39;, &#39;Read-Only Analyst&#39;, &#39;19&#39;, &#39;Custom role for procurement compliance reviews, exportable audit logs, and read-only vendor records.&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-left">Vendor Risk Auditor</button>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">Custom role for procurement compliance reviews and exportable audit logs.</div>
+                    </td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Custom</span></td>
+                    <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">Read-Only Analyst</td>
+                    <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">19</td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openAssignUsersModal(&#39;Vendor Risk Auditor&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Assign</button>
+                        <button type="button" onclick="openRoleDrawer(&#39;edit&#39;, &#39;Vendor Risk Auditor&#39;, &#39;Custom&#39;, &#39;Read-Only Analyst&#39;, &#39;Custom role for procurement compliance reviews and exportable audit logs.&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Edit</button>
+                        <button type="button" onclick="openDeleteRoleModal(&#39;Vendor Risk Auditor&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm text-light-error hover:bg-light-error-container">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="role-row hover:bg-light-surface" data-name="Treasury Approver" data-type="Custom">
+                    <td class="px-lg py-md">
+                      <button type="button" onclick="inspectRole(&#39;Treasury Approver&#39;, &#39;Custom&#39;, &#39;Workflow Approver&#39;, &#39;11&#39;, &#39;Dual-control sign-off for wire transfers and quarterly budget reallocations.&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-left">Treasury Approver</button>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">Dual-control sign-off for wire transfers and quarterly budget reallocations.</div>
+                    </td>
+                    <td class="px-lg py-md"><span class="px-sm py-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Custom</span></td>
+                    <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">Workflow Approver</td>
+                    <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">11</td>
+                    <td class="px-lg py-md text-right">
+                      <div class="inline-flex items-center gap-xs">
+                        <button type="button" onclick="openAssignUsersModal(&#39;Treasury Approver&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Assign</button>
+                        <button type="button" onclick="openRoleDrawer(&#39;edit&#39;, &#39;Treasury Approver&#39;, &#39;Custom&#39;, &#39;Workflow Approver&#39;, &#39;Dual-control sign-off for wire transfers and quarterly budget reallocations.&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Edit</button>
+                        <button type="button" onclick="openDeleteRoleModal(&#39;Treasury Approver&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm text-light-error hover:bg-light-error-container">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- IAM-07: Role Detail -->
+        <section id="iam-07" hidden class="r-panel flex flex-col gap-xl">
+          <!-- Role Header Card -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-wrap items-start justify-between gap-lg">
+            <div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <h1 id="rd-name" class="font-headline text-headline-lg text-light-on-surface">Department Head</h1>
+                <span id="rd-type" class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">System</span>
+                <span id="rd-count" class="px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">38 assigned users</span>
+              </div>
+              <p id="rd-desc" class="font-body text-body-md text-light-on-surface-variant mt-xs">Manage assigned department teams, approve workflows, and view department reports.</p>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-sm">Inherits base permissions from: <strong id="rd-inherit" class="text-light-on-surface">Standard Member</strong></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <button type="button" onclick="openAssignUsersModal(document.getElementById(&#39;rd-name&#39;).textContent)" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container">Assign to Users</button>
+              <button type="button" onclick="openRoleDrawer(&#39;edit&#39;, document.getElementById(&#39;rd-name&#39;).textContent)" class="px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Edit Role</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+            <!-- Permission Summary & Inheritance -->
+            <div class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-title text-title-md">Permission Summary</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Distinguishes direct role grants from permissions inherited via base role.</p>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary">IAM-08 Matrix</span>
+              </div>
+              <div class="divide-y divide-light-outline-variant border border-light-outline-variant rounded">
+                <div class="p-md flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <div class="font-label text-label-lg">Dashboard &amp; Reports</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">View, Export</div>
+                  </div>
+                  <span class="px-sm py-xs rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Inherited (Standard Member)</span>
+                </div>
+                <div class="p-md flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <div class="font-label text-label-lg">Organization &amp; Teams</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">View, Create, Edit</div>
+                  </div>
+                  <span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Direct Grant</span>
+                </div>
+                <div class="p-md flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <div class="font-label text-label-lg">Workflows &amp; Approvals</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">View, Approve, Export</div>
+                  </div>
+                  <span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Direct Grant</span>
+                </div>
+                <div class="p-md flex flex-wrap items-center justify-between gap-sm">
+                  <div>
+                    <div class="font-label text-label-lg">User Directory</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">View</div>
+                  </div>
+                  <span class="px-sm py-xs rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Inherited (Standard Member)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Assigned Users & Access Groups -->
+            <div class="flex flex-col gap-xl">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl">
+                <h2 class="font-title text-title-md mb-md">Linked Access Groups (2)</h2>
+                <div class="flex flex-col gap-sm">
+                  <div class="p-md rounded border border-light-outline-variant flex items-center justify-between">
+                    <div>
+                      <div class="font-label text-label-lg">NA Procurement Approvers</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">16 members</div>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">hub</span>
+                  </div>
+                  <div class="p-md rounded border border-light-outline-variant flex items-center justify-between">
+                    <div>
+                      <div class="font-label text-label-lg">Finance Leadership</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">22 members</div>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">hub</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl">
+                <div class="flex items-center justify-between mb-md">
+                  <h2 class="font-title text-title-md">Assigned Users</h2>
+                  <button type="button" onclick="openAssignUsersModal(document.getElementById(&#39;rd-name&#39;).textContent)" class="font-label text-label-sm text-light-primary hover:underline">+ Add user</button>
+                </div>
+                <ul class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <li class="py-sm flex items-center justify-between">
+                    <div>
+                      <div class="font-label text-light-on-surface">Marcus Chen</div>
+                      <div class="text-light-on-surface-variant">Procurement &amp; Vendors</div>
+                    </div>
+                    <button type="button" onclick="showToast(&#39;Removed Marcus Chen from role&#39;)" class="font-label text-label-sm text-light-error hover:underline">Remove</button>
+                  </li>
+                  <li class="py-sm flex items-center justify-between">
+                    <div>
+                      <div class="font-label text-light-on-surface">David Park</div>
+                      <div class="text-light-on-surface-variant">Finance &amp; Treasury</div>
+                    </div>
+                    <button type="button" onclick="showToast(&#39;Removed David Park from role&#39;)" class="font-label text-label-sm text-light-error hover:underline">Remove</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Role Drawer -->
+  <div id="role-drawer" hidden class="fixed inset-0 z-40 flex justify-end bg-light-on-surface/30">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest border-l border-light-outline-variant min-h-screen flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="h-16 px-xl border-b border-light-outline-variant flex items-center justify-between">
+          <div>
+            <div class="font-mono text-mono-sm text-light-primary">ROLE DEFINITION</div>
+            <h2 id="r-drawer-title" class="font-headline text-headline-md">Create Custom Role</h2>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;role-drawer&#39;).hidden=true" aria-label="Close role drawer" class="p-xs rounded hover:bg-light-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="saveRoleDrawer(event)" class="p-xl flex flex-col gap-lg">
+          <div>
+            <label for="r-name" class="block font-label text-label-lg mb-xs">Role Name *</label>
+            <input id="r-name" type="text" required placeholder="e.g. Regional Compliance Officer" class="w-full rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+          </div>
+          <div>
+            <label for="r-inherit" class="block font-label text-label-lg mb-xs">Inherit Base Permissions From</label>
+            <select id="r-inherit" class="w-full rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+              <option>None (Start blank)</option>
+              <option>Standard Member</option>
+              <option>Read-Only Analyst</option>
+              <option>Workflow Approver</option>
+            </select>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-xs">Inherited permissions update automatically if the base role changes.</p>
+          </div>
+          <div>
+            <label for="r-desc" class="block font-label text-label-lg mb-xs">Description</label>
+            <textarea id="r-desc" rows="3" placeholder="Describe the scope and responsibilities of this role..." class="w-full rounded border border-light-outline-variant px-md py-sm font-body text-body-md"></textarea>
+          </div>
+          <div class="pt-md border-t border-light-outline-variant flex justify-end gap-sm">
+            <button type="button" onclick="document.getElementById(&#39;role-drawer&#39;).hidden=true" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+            <button type="submit" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Role</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assign Role to Users Modal -->
+  <div id="assign-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-light-on-surface/40">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+      <h2 id="assign-title" class="font-headline text-headline-md">Assign Role to Users</h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Select users to grant this role&#39;s permissions immediately.</p>
+      <div class="flex flex-col gap-sm max-h-48 overflow-y-auto border border-light-outline-variant rounded p-md font-body text-body-sm">
+        <label class="flex items-center gap-sm"><input type="checkbox" checked class="rounded border-light-outline"><span>Marcus Chen (Procurement &amp; Vendors)</span></label>
+        <label class="flex items-center gap-sm"><input type="checkbox" class="rounded border-light-outline"><span>Sarah Lin (Finance &amp; Treasury)</span></label>
+        <label class="flex items-center gap-sm"><input type="checkbox" class="rounded border-light-outline"><span>Claire Dubois (Platform Engineering)</span></label>
+        <label class="flex items-center gap-sm"><input type="checkbox" checked class="rounded border-light-outline"><span>David Park (Finance &amp; Treasury)</span></label>
+      </div>
+      <div class="flex justify-end gap-sm pt-sm">
+        <button type="button" onclick="document.getElementById(&#39;assign-modal&#39;).hidden=true" class="px-lg py-xs rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;assign-modal&#39;).hidden=true; showToast(&#39;Updated user role assignments&#39;)" class="px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply Assignments</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Role Confirmation Modal -->
+  <div id="delete-role-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-light-on-surface/40">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+      <h2 class="font-headline text-headline-md">Delete Custom Role</h2>
+      <p id="delete-role-body" class="font-body text-body-md text-light-on-surface-variant">Deleting this role will revoke its permissions from all assigned users.</p>
+      <div class="flex justify-end gap-sm pt-sm">
+        <button type="button" onclick="document.getElementById(&#39;delete-role-modal&#39;).hidden=true" class="px-lg py-xs rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;delete-role-modal&#39;).hidden=true; showToast(&#39;Custom role deleted&#39;)" class="px-lg py-xs rounded bg-light-error text-light-on-error font-label text-label-lg">Delete Role</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed bottom-4 right-4 bg-light-inverse-surface text-light-inverse-on-surface px-lg py-sm rounded font-label text-label-lg z-50"></div>
+
+  <script>
+    function switchRoleView(panelId, screenId, bcText, btn) {
+      document.querySelectorAll('.r-panel').forEach(p => { p.hidden = true; });
+      document.getElementById(panelId).hidden = false;
+      document.getElementById('roles-screen-id').textContent = screenId;
+      document.getElementById('roles-bc').textContent = bcText;
+      document.querySelectorAll('.r-tab').forEach(t => {
+        t.className = 'r-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg';
+      });
+      if (btn) {
+        btn.className = 'r-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg';
+      }
+    }
+
+    function inspectRole(name, type, inherit, count, desc) {
+      document.getElementById('rd-name').textContent = name;
+      document.getElementById('rd-type').textContent = type;
+      document.getElementById('rd-inherit').textContent = inherit;
+      document.getElementById('rd-count').textContent = count + ' assigned users';
+      document.getElementById('rd-desc').textContent = desc;
+      const tabBtn = document.querySelectorAll('.r-tab')[1];
+      switchRoleView('iam-07', 'IAM-07', 'Role Detail · ' + name, tabBtn);
+    }
+
+    function filterRoles() {
+      const q = document.getElementById('role-search').value.toLowerCase();
+      const t = document.getElementById('role-type-filter').value;
+      document.querySelectorAll('.role-row').forEach(r => {
+        const matchQ = !q || r.dataset.name.toLowerCase().includes(q);
+        const matchT = t === 'all' || r.dataset.type === t;
+        r.hidden = !(matchQ && matchT);
+      });
+    }
+
+    function openRoleDrawer(mode, name, type, inherit, desc) {
+      document.getElementById('role-drawer').hidden = false;
+      document.getElementById('r-drawer-title').textContent = mode === 'edit' ? 'Edit Role' : 'Create Custom Role';
+      document.getElementById('r-name').value = name || '';
+      document.getElementById('r-desc').value = desc || '';
+      if (inherit) document.getElementById('r-inherit').value = inherit;
+    }
+
+    function saveRoleDrawer(e) {
+      e.preventDefault();
+      document.getElementById('role-drawer').hidden = true;
+      showToast('Role definition saved');
+    }
+
+    function openAssignUsersModal(roleName) {
+      document.getElementById('assign-title').textContent = 'Assign "' + roleName + '" to Users';
+      document.getElementById('assign-modal').hidden = false;
+    }
+
+    function openDeleteRoleModal(roleName) {
+      document.getElementById('delete-role-body').textContent = 'Deleting "' + roleName + '" will immediately revoke its permissions from assigned users and access groups.';
+      document.getElementById('delete-role-modal').hidden = false;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2600);
+    }
+  </script>
+
+  <script>
+    function openMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.hidden = false;
+    }
+    function closeMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.add('-translate-x-full');
+      if (backdrop) backdrop.hidden = true;
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+  </script>
+
+
+</body></html>

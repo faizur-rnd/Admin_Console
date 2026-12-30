@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IAM-08..09 · Permission Matrix &amp; Access Groups — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- SHELL-01 Sidebar -->
+        <div id="mobile-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+<aside class="fixed lg:static inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-screen transition-transform duration-200 overflow-y-auto" data-mobile-drawer="true">
+      <div>
+        <div class="h-16 px-lg flex items-center gap-md border-b border-light-outline-variant">
+          <span class="w-8 h-8 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-lg">AC</span>
+          <div>
+            <div class="font-title text-title-md text-light-on-surface">ADM CON</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant">Enterprise v4.2</div>
+          </div>
+          <button type="button" onclick="closeMobileNav()" aria-label="Close navigation drawer" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant ml-auto shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Main navigation" class="p-md flex flex-col gap-xs">
+          <a href="#dash" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#org" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Organization</span>
+          </a>
+          <a href="#iam" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>User Management</span>
+          </a>
+          <a href="#roles" class="flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Roles &amp; Permissions</span>
+          </a>
+          <a href="#audit" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">security</span>
+            <span>Audit &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hidden lg:flex items-center justify-between p-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Screen ID</span>
+        <span id="matrix-screen-id" class="font-mono text-mono-sm text-light-primary">IAM-08</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="min-h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg lg:px-2xl py-sm flex flex-wrap items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-md min-w-0">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+          <select aria-label="Workspace" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-label text-label-lg">
+            <option>Meridian Global HQ</option>
+          </select>
+          <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-xs font-body text-body-sm text-light-on-surface-variant">
+            <span>Roles &amp; Permissions</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span id="matrix-bc" class="font-label text-label-lg text-light-on-surface">Permission Matrix</span>
+          </nav>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" onclick="openGroupDrawer(&#39;create&#39;)" class="px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-lg">Create Access Group</button>
+          <button type="button" onclick="openSaveMatrixModal()" class="px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Permissions</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-lg lg:p-2xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Sub-navigation Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-md border-b border-light-outline-variant pb-md">
+          <div class="flex flex-wrap items-center gap-xs">
+            <button type="button" onclick="switchMatrixView(&#39;iam-08&#39;, &#39;IAM-08&#39;, &#39;Permission Matrix&#39;, this)" class="m-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">IAM-08 Permission Matrix</button>
+            <button type="button" onclick="switchMatrixView(&#39;iam-09&#39;, &#39;IAM-09&#39;, &#39;Access Groups&#39;, this)" class="m-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">IAM-09 Access Groups</button>
+          </div>
+          <div class="flex items-center gap-sm font-body text-body-sm text-light-on-surface-variant">
+            <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded bg-light-primary inline-block"></span> Direct</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded bg-light-outline inline-block"></span> Inherited</span>
+          </div>
+        </div>
+
+        <!-- IAM-08: Permission Matrix -->
+        <section id="iam-08" class="m-panel flex flex-col gap-xl">
+          <!-- Role Selector & Inheritance Context -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-md">
+              <div>
+                <label for="matrix-role" class="block font-label text-label-sm text-light-on-surface-variant mb-xs">Configuring Role</label>
+                <select id="matrix-role" onchange="updateMatrixRole(this.value)" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-label text-label-lg">
+                  <option value="Department Head">Department Head (38 users)</option>
+                  <option value="Vendor Risk Auditor">Vendor Risk Auditor (19 users)</option>
+                  <option value="Treasury Approver">Treasury Approver (11 users)</option>
+                  <option value="Org Admin">Org Admin (14 users)</option>
+                </select>
+              </div>
+              <div class="px-md py-sm rounded bg-light-surface-container border border-light-outline-variant">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Inheritance</div>
+                <div id="matrix-inherit-label" class="font-body text-body-sm text-light-on-surface">Inherits base view &amp; export from <strong>Standard Member</strong></div>
+              </div>
+            </div>
+            <div id="unsaved-pill" hidden class="px-md py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Unsaved permission changes</div>
+          </div>
+
+          <!-- Module-Level Permission Matrix Table -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Module</th>
+                    <th class="px-md py-md font-label text-label-sm text-light-on-surface-variant uppercase text-center">View</th>
+                    <th class="px-md py-md font-label text-label-sm text-light-on-surface-variant uppercase text-center">Create</th>
+                    <th class="px-md py-md font-label text-label-sm text-light-on-surface-variant uppercase text-center">Edit</th>
+                    <th class="px-md py-md font-label text-label-sm text-light-on-surface-variant uppercase text-center">Delete</th>
+                    <th class="px-md py-md font-label text-label-sm text-light-on-surface-variant uppercase text-center">Approve</th>
+                    <th class="px-md py-md font-label text-label-sm text-light-on-surface-variant uppercase text-center">Export</th>
+                    <th class="px-md py-md font-label text-label-sm text-light-on-surface-variant uppercase text-center">Admin</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-lg py-md">
+                      <div class="font-label text-label-lg">Dashboard &amp; Analytics</div>
+                      <div class="text-light-on-surface-variant">KPIs, executive &amp; scheduled reports</div>
+                    </td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked disabled title="Inherited from Standard Member" class="rounded border-light-outline text-light-on-surface-variant"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked disabled title="Inherited from Standard Member" class="rounded border-light-outline text-light-on-surface-variant"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-lg py-md">
+                      <div class="font-label text-label-lg">Organization &amp; Teams</div>
+                      <div class="text-light-on-surface-variant">Business units, departments, locations</div>
+                    </td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked disabled title="Inherited" class="rounded border-light-outline text-light-on-surface-variant"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-lg py-md">
+                      <div class="font-label text-label-lg">User Management</div>
+                      <div class="text-light-on-surface-variant">Directory, invites, session revocation</div>
+                    </td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked disabled title="Inherited" class="rounded border-light-outline text-light-on-surface-variant"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-lg py-md">
+                      <div class="font-label text-label-lg">Workflows &amp; Approvals</div>
+                      <div class="text-light-on-surface-variant">Purchase orders, vendor onboarding</div>
+                    </td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked disabled title="Inherited" class="rounded border-light-outline text-light-on-surface-variant"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" checked onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface">
+                    <td class="px-lg py-md">
+                      <div class="font-label text-label-lg">Roles &amp; Security Audit</div>
+                      <div class="text-light-on-surface-variant">RBAC policies, access logs, SSO settings</div>
+                    </td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                    <td class="px-md py-md text-center"><input type="checkbox" onchange="markDirty()" class="rounded border-light-outline text-light-primary"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- IAM-09: Access Groups -->
+        <section id="iam-09" hidden class="m-panel flex flex-col gap-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+            <div class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+              <div class="p-xl border-b border-light-outline-variant flex items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-headline-md">Access Groups</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Bundle multiple roles into reusable policy groups for teams and departments.</p>
+                </div>
+                <button type="button" onclick="openGroupDrawer(&#39;create&#39;)" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">+ New Group</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                    <tr>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Group Name</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Bundled Roles</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Members</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md">
+                        <button type="button" onclick="selectGroup(&#39;NA Procurement Approvers&#39;, &#39;Department Head, Workflow Approver&#39;, &#39;16&#39;, &#39;Procurement &amp; Vendors&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-left">NA Procurement Approvers</button>
+                        <div class="font-body text-body-sm text-light-on-surface-variant">Regional PO &amp; vendor sign-off</div>
+                      </td>
+                      <td class="px-lg py-md">
+                        <div class="flex flex-wrap gap-xs">
+                          <span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Department Head</span>
+                          <span class="px-sm py-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Workflow Approver</span>
+                        </div>
+                      </td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">16</td>
+                      <td class="px-lg py-md text-right">
+                        <button type="button" onclick="openGroupDrawer(&#39;edit&#39;, &#39;NA Procurement Approvers&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Manage</button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md">
+                        <button type="button" onclick="selectGroup(&#39;Finance Leadership&#39;, &#39;Department Head, Treasury Approver&#39;, &#39;22&#39;, &#39;Finance &amp; Treasury&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-left">Finance Leadership</button>
+                        <div class="font-body text-body-sm text-light-on-surface-variant">Budget &amp; treasury controls</div>
+                      </td>
+                      <td class="px-lg py-md">
+                        <div class="flex flex-wrap gap-xs">
+                          <span class="px-sm py-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Department Head</span>
+                          <span class="px-sm py-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Treasury Approver</span>
+                        </div>
+                      </td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">22</td>
+                      <td class="px-lg py-md text-right">
+                        <button type="button" onclick="openGroupDrawer(&#39;edit&#39;, &#39;Finance Leadership&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Manage</button>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md">
+                        <button type="button" onclick="selectGroup(&#39;SOC2 Compliance Auditors&#39;, &#39;Vendor Risk Auditor&#39;, &#39;6&#39;, &#39;Platform Engineering&#39;)" class="font-label text-label-lg text-light-primary hover:underline text-left">SOC2 Compliance Auditors</button>
+                        <div class="font-body text-body-sm text-light-on-surface-variant">External &amp; internal audit scope</div>
+                      </td>
+                      <td class="px-lg py-md">
+                        <span class="px-sm py-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Vendor Risk Auditor</span>
+                      </td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">6</td>
+                      <td class="px-lg py-md text-right">
+                        <button type="button" onclick="openGroupDrawer(&#39;edit&#39;, &#39;SOC2 Compliance Auditors&#39;)" class="px-sm py-xs rounded border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Manage</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Group Relationship Inspector -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+              <div class="font-mono text-mono-sm text-light-primary">RELATIONSHIP INSPECTOR</div>
+              <h3 id="grp-title" class="font-headline text-headline-md">NA Procurement Approvers</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Members inherit the union of all permissions from the bundled roles below.</p>
+              <div class="p-md rounded bg-light-surface-container border border-light-outline-variant flex flex-col gap-xs font-body text-body-sm">
+                <div><strong class="text-light-on-surface">Department:</strong> <span id="grp-dept">Procurement &amp; Vendors</span></div>
+                <div><strong class="text-light-on-surface">Members:</strong> <span id="grp-members" class="tabular-nums">16</span></div>
+                <div><strong class="text-light-on-surface">Bundled Roles:</strong> <span id="grp-roles">Department Head, Workflow Approver</span></div>
+              </div>
+              <div class="pt-sm border-t border-light-outline-variant flex flex-col gap-xs">
+                <div class="font-label text-label-sm text-light-on-surface-variant uppercase">Effective Inherited Capabilities</div>
+                <div class="font-body text-body-sm text-light-on-success-container">• Approve Workflows &amp; Purchase Orders</div>
+                <div class="font-body text-body-sm text-light-on-success-container">• Edit Department &amp; Team Assignments</div>
+                <div class="font-body text-body-sm text-light-on-success-container">• Export Procurement Analytics</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Access Group Drawer -->
+  <div id="group-drawer" hidden class="fixed inset-0 z-40 flex justify-end bg-light-on-surface/30">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest border-l border-light-outline-variant min-h-screen flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="h-16 px-xl border-b border-light-outline-variant flex items-center justify-between">
+          <div>
+            <div class="font-mono text-mono-sm text-light-primary">IAM-09</div>
+            <h2 id="g-drawer-title" class="font-headline text-headline-md">Create Access Group</h2>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;group-drawer&#39;).hidden=true" aria-label="Close group drawer" class="p-xs rounded hover:bg-light-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="saveGroupDrawer(event)" class="p-xl flex flex-col gap-lg">
+          <div>
+            <label for="g-name" class="block font-label text-label-lg mb-xs">Group Name *</label>
+            <input id="g-name" type="text" required placeholder="e.g. EMEA Finance Approvers" class="w-full rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+          </div>
+          <div>
+            <span class="block font-label text-label-lg mb-xs">Bundle Roles</span>
+            <div class="flex flex-col gap-sm border border-light-outline-variant rounded p-md font-body text-body-sm">
+              <label class="flex items-center gap-sm"><input type="checkbox" checked class="rounded border-light-outline"><span>Department Head</span></label>
+              <label class="flex items-center gap-sm"><input type="checkbox" checked class="rounded border-light-outline"><span>Workflow Approver</span></label>
+              <label class="flex items-center gap-sm"><input type="checkbox" class="rounded border-light-outline"><span>Vendor Risk Auditor</span></label>
+            </div>
+          </div>
+          <div class="pt-md border-t border-light-outline-variant flex justify-end gap-sm">
+            <button type="button" onclick="document.getElementById(&#39;group-drawer&#39;).hidden=true" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+            <button type="submit" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Access Group</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Sensitive Permission Change Modal -->
+  <div id="save-matrix-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-light-on-surface/40">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-light-warning" aria-hidden="true">shield</span>
+        <h2 class="font-headline text-headline-md">Confirm Permission Changes</h2>
+      </div>
+      <p id="save-matrix-body" class="font-body text-body-md text-light-on-surface-variant">Updating permissions for Department Head will immediately affect 38 assigned users and 2 access groups.</p>
+      <div class="flex justify-end gap-sm pt-sm">
+        <button type="button" onclick="document.getElementById(&#39;save-matrix-modal&#39;).hidden=true" class="px-lg py-xs rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="confirmSaveMatrix()" class="px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Confirm &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed bottom-4 right-4 bg-light-inverse-surface text-light-inverse-on-surface px-lg py-sm rounded font-label text-label-lg z-50"></div>
+
+  <script>
+    function switchMatrixView(panelId, screenId, bcText, btn) {
+      document.querySelectorAll('.m-panel').forEach(p => { p.hidden = true; });
+      document.getElementById(panelId).hidden = false;
+      document.getElementById('matrix-screen-id').textContent = screenId;
+      document.getElementById('matrix-bc').textContent = bcText;
+      document.querySelectorAll('.m-tab').forEach(t => {
+        t.className = 'm-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg';
+      });
+      if (btn) {
+        btn.className = 'm-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg';
+      }
+    }
+
+    function markDirty() {
+      document.getElementById('unsaved-pill').hidden = false;
+    }
+
+    function updateMatrixRole(roleName) {
+      document.getElementById('save-matrix-body').textContent = 'Updating permissions for ' + roleName + ' will immediately affect all assigned users and linked access groups.';
+      showToast('Loaded permission matrix for ' + roleName);
+    }
+
+    function openSaveMatrixModal() {
+      document.getElementById('save-matrix-modal').hidden = false;
+    }
+
+    function confirmSaveMatrix() {
+      document.getElementById('save-matrix-modal').hidden = true;
+      document.getElementById('unsaved-pill').hidden = true;
+      showToast('Permission matrix updated');
+    }
+
+    function selectGroup(name, roles, members, dept) {
+      document.getElementById('grp-title').textContent = name;
+      document.getElementById('grp-roles').textContent = roles;
+      document.getElementById('grp-members').textContent = members;
+      document.getElementById('grp-dept').textContent = dept;
+    }
+
+    function openGroupDrawer(mode, name) {
+      document.getElementById('group-drawer').hidden = false;
+      document.getElementById('g-drawer-title').textContent = mode === 'edit' ? 'Manage Access Group' : 'Create Access Group';
+      document.getElementById('g-name').value = name || '';
+    }
+
+    function saveGroupDrawer(e) {
+      e.preventDefault();
+      document.getElementById('group-drawer').hidden = true;
+      showToast('Access group saved');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2600);
+    }
+  </script>
+
+  <script>
+    function openMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.hidden = false;
+    }
+    function closeMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.add('-translate-x-full');
+      if (backdrop) backdrop.hidden = true;
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+  </script>
+
+
+</body></html>

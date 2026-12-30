@@ -1,0 +1,930 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORG-04..05, 07..08 · Departments &amp; Teams — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- SHELL-01 Sidebar -->
+        <div id="mobile-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+<aside class="fixed lg:static inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-screen transition-transform duration-200 overflow-y-auto" data-mobile-drawer="true">
+      <div>
+        <div class="h-16 px-lg flex items-center gap-md border-b border-light-outline-variant">
+          <span class="w-8 h-8 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-lg">AC</span>
+          <div>
+            <div class="font-title text-title-md text-light-on-surface">ADM CON</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant">Enterprise v4.2</div>
+          </div>
+          <button type="button" onclick="closeMobileNav()" aria-label="Close navigation drawer" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant ml-auto shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Main navigation" class="p-md flex flex-col gap-xs">
+          <a href="../dash-01/ExecutiveDashboard.html" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../org-01/OrganizationOverview.html" class="flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Organization</span>
+          </a>
+          <a href="../iam-01/UserDirectoryAndInvites.html" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>User Management</span>
+          </a>
+          <a href="../work-01/WorkflowsAndBuilder.html" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+            <span>Workflows &amp; Tasks</span>
+          </a>
+          <a href="../sec-01/AuditAndLoginMonitoring.html" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span>Audit &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hidden lg:flex items-center justify-between p-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Screen ID</span>
+        <span id="dept-id-badge" class="font-mono text-mono-sm text-light-primary">ORG-04</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-16 py-sm bg-light-surface-container-lowest border-b border-light-outline-variant px-lg lg:px-2xl flex flex-wrap items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-md">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+          <select aria-label="Workspace" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-label text-label-lg">
+            <option>Meridian Global HQ</option>
+            <option>Meridian EMEA Regional</option>
+          </select>
+          <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-xs font-body text-body-sm text-light-on-surface-variant">
+            <a href="../org-01/OrganizationOverview.html" class="hover:underline">Organization</a>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span id="dept-bc" class="font-label text-label-lg text-light-on-surface">Departments</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-sm">
+          <select id="dept-state-select" onchange="setDeptState(this.value)" aria-label="Screen state" class="rounded border border-light-outline-variant bg-light-surface px-sm py-xs font-label text-label-sm">
+            <option value="default">State: Default</option>
+            <option value="loading">State: Loading</option>
+            <option value="empty">State: Empty</option>
+            <option value="error">State: Error</option>
+            <option value="denied">State: Permission Denied</option>
+          </select>
+          <a href="../org-01/OrganizationOverview.html?view=org-09" class="px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-on-surface flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_tree</span>
+            <span>Org Hierarchy</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-lg lg:p-2xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Module Sub-navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-xs">
+            <a href="../org-01/OrganizationOverview.html?view=org-01" class="px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">ORG-01 Overview</a>
+            <a href="../org-01/OrganizationOverview.html?view=org-03" class="px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">ORG-03 Business Units</a>
+            <button type="button" data-view="org-04" onclick="switchDept(&#39;org-04&#39;, &#39;Departments&#39;, this)" class="dept-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">ORG-04 Departments</button>
+            <button type="button" data-view="org-05" onclick="switchDept(&#39;org-05&#39;, &#39;Department Detail · Finance &amp; Treasury&#39;, this)" class="dept-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">ORG-05 Dept Detail</button>
+            <button type="button" data-view="org-07" onclick="switchDept(&#39;org-07&#39;, &#39;Teams&#39;, this)" class="dept-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">ORG-07 Teams</button>
+            <button type="button" data-view="org-08" onclick="switchDept(&#39;org-08&#39;, &#39;Team Detail · Treasury Ops&#39;, this)" class="dept-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm">ORG-08 Team Detail</button>
+          </div>
+        </div>
+
+        <!-- States -->
+        <div id="dept-loading" hidden class="h-48 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-xl flex flex-col gap-md">
+          <div class="h-5 w-1/3 rounded bg-light-surface-container-high"></div>
+          <div class="h-4 w-2/3 rounded bg-light-surface-container"></div>
+          <div class="h-4 w-1/2 rounded bg-light-surface-container"></div>
+        </div>
+        <div id="dept-empty" hidden class="bg-light-surface-container-lowest border border-dashed border-light-outline rounded-lg p-3xl text-center flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">folder_off</span>
+          <h2 class="font-headline text-headline-md">No matching departments or teams</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Create a new department or adjust your active filters.</p>
+          <button type="button" onclick="setDeptState(&#39;default&#39;); document.getElementById(&#39;dept-state-select&#39;).value=&#39;default&#39;; openDeptDrawer()" class="mt-sm px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Create Department</button>
+        </div>
+        <div id="dept-error" hidden class="bg-light-error-container border border-light-error rounded-lg p-xl text-light-on-error-container flex items-center justify-between gap-md">
+          <div>
+            <div class="font-title text-title-md">Unable to load department directory</div>
+            <div class="font-body text-body-sm">Organization service timed out while resolving team rosters.</div>
+          </div>
+          <button type="button" onclick="setDeptState(&#39;default&#39;); document.getElementById(&#39;dept-state-select&#39;).value=&#39;default&#39;; showToast(&#39;Directory reloaded.&#39;)" class="px-md py-xs rounded bg-light-error text-light-on-error font-label text-label-lg">Retry</button>
+        </div>
+        <div id="dept-denied" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3xl text-center flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[32px] text-light-error" aria-hidden="true">lock</span>
+          <h2 class="font-headline text-headline-md">Permission Denied</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">You need Department Admin or Org Admin permissions to modify departments and teams.</p>
+        </div>
+
+        <!-- Default Views -->
+        <div id="dept-default" class="flex flex-col gap-xl">
+
+          <!-- ORG-04: Departments -->
+          <section id="org-04" class="dept-panel flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h1 class="font-headline text-headline-lg">Departments</h1>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Functional departments assigned to Business Units and primary office locations.</p>
+              </div>
+              <button type="button" onclick="openDeptDrawer()" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Create Department</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-md">
+              <div class="flex flex-wrap items-center gap-sm">
+                <input id="dept-search" type="search" oninput="filterDepartments()" placeholder="Search department, code, or head..." class="rounded border border-light-outline-variant bg-light-surface px-md py-xs font-body text-body-sm w-64">
+                <select id="dept-bu-filter" onchange="filterDepartments()" aria-label="Filter by Business Unit" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-label text-label-sm">
+                  <option value="all">All Business Units</option>
+                  <option value="North America Commercial">North America Commercial</option>
+                  <option value="EMEA Enterprise Ops">EMEA Enterprise Ops</option>
+                  <option value="APAC Growth &amp; Delivery">APAC Growth &amp; Delivery</option>
+                  <option value="Global Shared Services">Global Shared Services</option>
+                </select>
+              </div>
+              <span id="dept-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Showing 6 departments</span>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                    <tr>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Department</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Code</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Business Unit</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Head</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Teams</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Members</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="dept-row hover:bg-light-surface" data-name="finance &amp; treasury" data-code="dpt-fin" data-head="david park" data-bu="North America Commercial">
+                      <td class="px-lg py-md"><button type="button" onclick="openDeptDetail(&#39;Finance &amp; Treasury&#39;, &#39;DPT-FIN&#39;, &#39;North America Commercial&#39;, &#39;David Park&#39;, &#39;New York HQ&#39;, 4, 64)" class="font-title text-title-md text-light-primary hover:underline">Finance &amp; Treasury</button></td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">DPT-FIN</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">North America Commercial</td>
+                      <td class="px-lg py-md font-body text-body-sm">David Park</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">4</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">64</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right">
+                        <div class="inline-flex items-center gap-md">
+                          <button type="button" onclick="openDeptDetail(&#39;Finance &amp; Treasury&#39;, &#39;DPT-FIN&#39;, &#39;North America Commercial&#39;, &#39;David Park&#39;, &#39;New York HQ&#39;, 4, 64)" class="font-label text-label-sm text-light-primary hover:underline">Inspect</button>
+                          <button type="button" onclick="openDeptDrawer(&#39;Finance &amp; Treasury&#39;, &#39;North America Commercial&#39;, &#39;David Park&#39;)" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Edit</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="dept-row hover:bg-light-surface" data-name="procurement &amp; vendors" data-code="dpt-pro" data-head="marcus chen" data-bu="North America Commercial">
+                      <td class="px-lg py-md"><button type="button" onclick="openDeptDetail(&#39;Procurement &amp; Vendors&#39;, &#39;DPT-PRO&#39;, &#39;North America Commercial&#39;, &#39;Marcus Chen&#39;, &#39;New York HQ&#39;, 3, 42)" class="font-title text-title-md text-light-primary hover:underline">Procurement &amp; Vendors</button></td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">DPT-PRO</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">North America Commercial</td>
+                      <td class="px-lg py-md font-body text-body-sm">Marcus Chen</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">3</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">42</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right">
+                        <div class="inline-flex items-center gap-md">
+                          <button type="button" onclick="openDeptDetail(&#39;Procurement &amp; Vendors&#39;, &#39;DPT-PRO&#39;, &#39;North America Commercial&#39;, &#39;Marcus Chen&#39;, &#39;New York HQ&#39;, 3, 42)" class="font-label text-label-sm text-light-primary hover:underline">Inspect</button>
+                          <button type="button" onclick="openDeptDrawer(&#39;Procurement &amp; Vendors&#39;, &#39;North America Commercial&#39;, &#39;Marcus Chen&#39;)" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Edit</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="dept-row hover:bg-light-surface" data-name="legal &amp; compliance" data-code="dpt-leg" data-head="claire dubois" data-bu="EMEA Enterprise Ops">
+                      <td class="px-lg py-md"><button type="button" onclick="openDeptDetail(&#39;Legal &amp; Compliance&#39;, &#39;DPT-LEG&#39;, &#39;EMEA Enterprise Ops&#39;, &#39;Claire Dubois&#39;, &#39;London Hub&#39;, 3, 38)" class="font-title text-title-md text-light-primary hover:underline">Legal &amp; Compliance</button></td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">DPT-LEG</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">EMEA Enterprise Ops</td>
+                      <td class="px-lg py-md font-body text-body-sm">Claire Dubois</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">3</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">38</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right">
+                        <div class="inline-flex items-center gap-md">
+                          <button type="button" onclick="openDeptDetail(&#39;Legal &amp; Compliance&#39;, &#39;DPT-LEG&#39;, &#39;EMEA Enterprise Ops&#39;, &#39;Claire Dubois&#39;, &#39;London Hub&#39;, 3, 38)" class="font-label text-label-sm text-light-primary hover:underline">Inspect</button>
+                          <button type="button" onclick="openDeptDrawer(&#39;Legal &amp; Compliance&#39;, &#39;EMEA Enterprise Ops&#39;, &#39;Claire Dubois&#39;)" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Edit</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="dept-row hover:bg-light-surface" data-name="people operations" data-code="dpt-hr" data-head="amara okafor" data-bu="EMEA Enterprise Ops">
+                      <td class="px-lg py-md"><button type="button" onclick="openDeptDetail(&#39;People Operations&#39;, &#39;DPT-HR&#39;, &#39;EMEA Enterprise Ops&#39;, &#39;Amara Okafor&#39;, &#39;London Hub&#39;, 3, 46)" class="font-title text-title-md text-light-primary hover:underline">People Operations</button></td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">DPT-HR</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">EMEA Enterprise Ops</td>
+                      <td class="px-lg py-md font-body text-body-sm">Amara Okafor</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">3</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">46</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right">
+                        <div class="inline-flex items-center gap-md">
+                          <button type="button" onclick="openDeptDetail(&#39;People Operations&#39;, &#39;DPT-HR&#39;, &#39;EMEA Enterprise Ops&#39;, &#39;Amara Okafor&#39;, &#39;London Hub&#39;, 3, 46)" class="font-label text-label-sm text-light-primary hover:underline">Inspect</button>
+                          <button type="button" onclick="openDeptDrawer(&#39;People Operations&#39;, &#39;EMEA Enterprise Ops&#39;, &#39;Amara Okafor&#39;)" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Edit</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="dept-row hover:bg-light-surface" data-name="platform engineering" data-code="dpt-eng" data-head="kenji sato" data-bu="Global Shared Services">
+                      <td class="px-lg py-md"><button type="button" onclick="openDeptDetail(&#39;Platform Engineering&#39;, &#39;DPT-ENG&#39;, &#39;Global Shared Services&#39;, &#39;Kenji Sato&#39;, &#39;Toronto Engineering&#39;, 4, 82)" class="font-title text-title-md text-light-primary hover:underline">Platform Engineering</button></td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">DPT-ENG</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">Global Shared Services</td>
+                      <td class="px-lg py-md font-body text-body-sm">Kenji Sato</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">4</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">82</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right">
+                        <div class="inline-flex items-center gap-md">
+                          <button type="button" onclick="openDeptDetail(&#39;Platform Engineering&#39;, &#39;DPT-ENG&#39;, &#39;Global Shared Services&#39;, &#39;Kenji Sato&#39;, &#39;Toronto Engineering&#39;, 4, 82)" class="font-label text-label-sm text-light-primary hover:underline">Inspect</button>
+                          <button type="button" onclick="openDeptDrawer(&#39;Platform Engineering&#39;, &#39;Global Shared Services&#39;, &#39;Kenji Sato&#39;)" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Edit</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="dept-row hover:bg-light-surface" data-name="apac solutions" data-code="dpt-sol" data-head="mei lin" data-bu="APAC Growth &amp; Delivery">
+                      <td class="px-lg py-md"><button type="button" onclick="openDeptDetail(&#39;APAC Solutions&#39;, &#39;DPT-SOL&#39;, &#39;APAC Growth &amp; Delivery&#39;, &#39;Mei Lin&#39;, &#39;Singapore Office&#39;, 3, 54)" class="font-title text-title-md text-light-primary hover:underline">APAC Solutions</button></td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">DPT-SOL</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">APAC Growth &amp; Delivery</td>
+                      <td class="px-lg py-md font-body text-body-sm">Mei Lin</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">3</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">54</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right">
+                        <div class="inline-flex items-center gap-md">
+                          <button type="button" onclick="openDeptDetail(&#39;APAC Solutions&#39;, &#39;DPT-SOL&#39;, &#39;APAC Growth &amp; Delivery&#39;, &#39;Mei Lin&#39;, &#39;Singapore Office&#39;, 3, 54)" class="font-label text-label-sm text-light-primary hover:underline">Inspect</button>
+                          <button type="button" onclick="openDeptDrawer(&#39;APAC Solutions&#39;, &#39;APAC Growth &amp; Delivery&#39;, &#39;Mei Lin&#39;)" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Edit</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ORG-05: Department Details -->
+          <section id="org-05" hidden class="dept-panel flex flex-col gap-xl">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <button type="button" onclick="switchDept(&#39;org-04&#39;, &#39;Departments&#39;)" class="px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                  <span>Back</span>
+                </button>
+                <div>
+                  <div class="flex items-center gap-sm">
+                    <h1 id="dd-name" class="font-headline text-headline-lg">Finance &amp; Treasury</h1>
+                    <span id="dd-code" class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">DPT-FIN</span>
+                    <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span>
+                  </div>
+                  <p id="dd-meta" class="font-body text-body-sm text-light-on-surface-variant mt-xs">Business Unit: North America Commercial · Head: David Park · Primary Location: New York HQ</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" onclick="openDeptDrawer(&#39;Finance &amp; Treasury&#39;, &#39;North America Commercial&#39;, &#39;David Park&#39;)" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-lg">Edit Department</button>
+                <button type="button" onclick="openArchiveConfirm(&#39;Department&#39;, document.getElementById(&#39;dd-name&#39;).textContent)" class="px-md py-xs rounded border border-light-error text-light-error font-label text-label-lg">Archive</button>
+              </div>
+            </div>
+
+            <!-- Department Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Assigned Teams</div>
+                <div id="dd-teams-count" class="font-display text-display-lg tabular-nums mt-xs">4</div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Total Members</div>
+                <div id="dd-members-count" class="font-display text-display-lg tabular-nums mt-xs">64</div>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Cost Center</div>
+                <div class="font-display text-display-lg font-mono mt-xs">CC-4100</div>
+              </div>
+            </div>
+
+            <!-- Assigned Teams Table -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+              <div class="p-lg border-b border-light-outline-variant flex items-center justify-between">
+                <div>
+                  <h2 class="font-headline text-headline-md">Assigned Teams</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Teams operating under this department.</p>
+                </div>
+                <button type="button" onclick="openTeamDrawer()" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Add Team</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                    <tr>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Team</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Lead</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Location</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Members</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md font-title text-title-md">Treasury Ops</td>
+                      <td class="px-lg py-md font-body text-body-sm">Sarah Lin</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">New York HQ</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">14</td>
+                      <td class="px-lg py-md text-right"><button type="button" onclick="openTeamDetail(&#39;Treasury Ops&#39;, &#39;TM-TRS&#39;, &#39;Finance &amp; Treasury&#39;, &#39;Sarah Lin&#39;, &#39;New York HQ&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button></td>
+                    </tr>
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md font-title text-title-md">Vendor Risk</td>
+                      <td class="px-lg py-md font-body text-body-sm">Marcus Chen</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">New York HQ</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">9</td>
+                      <td class="px-lg py-md text-right"><button type="button" onclick="openTeamDetail(&#39;Vendor Risk&#39;, &#39;TM-VRK&#39;, &#39;Finance &amp; Treasury&#39;, &#39;Marcus Chen&#39;, &#39;New York HQ&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button></td>
+                    </tr>
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md font-title text-title-md">Audit Readiness</td>
+                      <td class="px-lg py-md font-body text-body-sm">Claire Dubois</td>
+                      <td class="px-lg py-md font-body text-body-sm text-light-on-surface-variant">London Hub</td>
+                      <td class="px-lg py-md text-right font-mono text-mono-sm tabular-nums">11</td>
+                      <td class="px-lg py-md text-right"><button type="button" onclick="openTeamDetail(&#39;Audit Readiness&#39;, &#39;TM-AUD&#39;, &#39;Finance &amp; Treasury&#39;, &#39;Claire Dubois&#39;, &#39;London Hub&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ORG-07: Teams -->
+          <section id="org-07" hidden class="dept-panel flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h1 class="font-headline text-headline-lg">Teams</h1>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Operational squads with assigned leads, locations, and member rosters.</p>
+              </div>
+              <button type="button" onclick="openTeamDrawer()" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group_add</span>
+                <span>Create Team</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+              <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md">Treasury Ops</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">TM-TRS</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Finance &amp; Treasury · New York HQ</div>
+                  <div class="font-body text-body-sm">Lead: Sarah Lin · <span class="tabular-nums">14 members</span></div>
+                </div>
+                <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span>
+                  <button type="button" onclick="openTeamDetail(&#39;Treasury Ops&#39;, &#39;TM-TRS&#39;, &#39;Finance &amp; Treasury&#39;, &#39;Sarah Lin&#39;, &#39;New York HQ&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button>
+                </div>
+              </div>
+
+              <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md">Vendor Risk</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">TM-VRK</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Finance &amp; Treasury · New York HQ</div>
+                  <div class="font-body text-body-sm">Lead: Marcus Chen · <span class="tabular-nums">9 members</span></div>
+                </div>
+                <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span>
+                  <button type="button" onclick="openTeamDetail(&#39;Vendor Risk&#39;, &#39;TM-VRK&#39;, &#39;Finance &amp; Treasury&#39;, &#39;Marcus Chen&#39;, &#39;New York HQ&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button>
+                </div>
+              </div>
+
+              <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md">Audit Readiness</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">TM-AUD</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Legal &amp; Compliance · London Hub</div>
+                  <div class="font-body text-body-sm">Lead: Claire Dubois · <span class="tabular-nums">11 members</span></div>
+                </div>
+                <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span>
+                  <button type="button" onclick="openTeamDetail(&#39;Audit Readiness&#39;, &#39;TM-AUD&#39;, &#39;Legal &amp; Compliance&#39;, &#39;Claire Dubois&#39;, &#39;London Hub&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button>
+                </div>
+              </div>
+
+              <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md">Core Infrastructure</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">TM-INF</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Platform Engineering · Toronto</div>
+                  <div class="font-body text-body-sm">Lead: Liam O&#39;Connor · <span class="tabular-nums">18 members</span></div>
+                </div>
+                <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span>
+                  <button type="button" onclick="openTeamDetail(&#39;Core Infrastructure&#39;, &#39;TM-INF&#39;, &#39;Platform Engineering&#39;, &#39;Liam O\&#39;Connor&#39;, &#39;Toronto Engineering&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button>
+                </div>
+              </div>
+
+              <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md">Identity &amp; Access</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">TM-IAM</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">Platform Engineering · London Hub</div>
+                  <div class="font-body text-body-sm">Lead: Priya Nair · <span class="tabular-nums">12 members</span></div>
+                </div>
+                <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span>
+                  <button type="button" onclick="openTeamDetail(&#39;Identity &amp; Access&#39;, &#39;TM-IAM&#39;, &#39;Platform Engineering&#39;, &#39;Priya Nair&#39;, &#39;London Hub&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button>
+                </div>
+              </div>
+
+              <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md">Talent Acquisition</span>
+                    <span class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">TM-TAL</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant">People Operations · Singapore</div>
+                  <div class="font-body text-body-sm">Lead: Amara Okafor · <span class="tabular-nums">10 members</span></div>
+                </div>
+                <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span>
+                  <button type="button" onclick="openTeamDetail(&#39;Talent Acquisition&#39;, &#39;TM-TAL&#39;, &#39;People Operations&#39;, &#39;Amara Okafor&#39;, &#39;Singapore Office&#39;)" class="font-label text-label-sm text-light-primary hover:underline">View Team</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ORG-08: Team Details -->
+          <section id="org-08" hidden class="dept-panel flex flex-col gap-xl">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <button type="button" onclick="switchDept(&#39;org-07&#39;, &#39;Teams&#39;)" class="px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                  <span>Back to Teams</span>
+                </button>
+                <div>
+                  <div class="flex items-center gap-sm">
+                    <h1 id="td-name" class="font-headline text-headline-lg">Treasury Ops</h1>
+                    <span id="td-code" class="px-sm py-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant">TM-TRS</span>
+                  </div>
+                  <p id="td-meta" class="font-body text-body-sm text-light-on-surface-variant mt-xs">Department: Finance &amp; Treasury · Lead: Sarah Lin · Location: New York HQ</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" onclick="document.getElementById(&#39;member-drawer&#39;).hidden = false" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Add Member</button>
+                <button type="button" onclick="openArchiveConfirm(&#39;Team&#39;, document.getElementById(&#39;td-name&#39;).textContent)" class="px-md py-sm rounded border border-light-error text-light-error font-label text-label-lg">Archive Team</button>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+              <div class="p-lg border-b border-light-outline-variant flex items-center justify-between">
+                <h2 class="font-headline text-headline-md">Team Roster</h2>
+                <a href="../iam-01/UserDirectoryAndInvites.html" class="font-label text-label-sm text-light-primary hover:underline">Open User Directory</a>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                    <tr>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Member</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Email</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Team Role</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                      <th class="px-lg py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md font-title text-title-md">Sarah Lin</td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">s.lin@meridian.io</td>
+                      <td class="px-lg py-md font-body text-body-sm">Team Lead</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right"><span class="font-label text-label-sm text-light-on-surface-variant">Primary Lead</span></td>
+                    </tr>
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md font-title text-title-md">Daniel Morales</td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">d.morales@meridian.io</td>
+                      <td class="px-lg py-md font-body text-body-sm">Senior Treasury Analyst</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right"><button type="button" onclick="showToast(&#39;Daniel Morales removed from team.&#39;)" class="font-label text-label-sm text-light-error hover:underline">Remove</button></td>
+                    </tr>
+                    <tr class="hover:bg-light-surface">
+                      <td class="px-lg py-md font-title text-title-md">Hannah Kim</td>
+                      <td class="px-lg py-md font-mono text-mono-sm text-light-on-surface-variant">h.kim@meridian.io</td>
+                      <td class="px-lg py-md font-body text-body-sm">Liquidity Specialist</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Active</span></td>
+                      <td class="px-lg py-md text-right"><button type="button" onclick="showToast(&#39;Hannah Kim removed from team.&#39;)" class="font-label text-label-sm text-light-error hover:underline">Remove</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Department Side Drawer -->
+  <div id="create-drawer" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex justify-end">
+    <div class="bg-light-surface-container-lowest border-l border-light-outline-variant w-full max-w-md p-xl flex flex-col justify-between">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between pb-md border-b border-light-outline-variant">
+          <h3 id="dept-drawer-title" class="font-headline text-headline-md">Create Department</h3>
+          <button type="button" onclick="document.getElementById(&#39;create-drawer&#39;).hidden = true" aria-label="Close">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="dept-name-input" class="font-label text-label-lg">Department Name <span class="text-light-error">*</span></label>
+          <input id="dept-name-input" type="text" placeholder="e.g. Corporate Strategy" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="dept-bu-input" class="font-label text-label-lg">Parent Business Unit</label>
+          <select id="dept-bu-input" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+            <option>North America Commercial</option>
+            <option>EMEA Enterprise Ops</option>
+            <option>APAC Growth &amp; Delivery</option>
+            <option>Global Shared Services</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="dept-head-input" class="font-label text-label-lg">Department Head</label>
+          <input id="dept-head-input" type="text" placeholder="e.g. David Park" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+        </div>
+      </div>
+      <div class="flex justify-end gap-sm pt-md border-t border-light-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;create-drawer&#39;).hidden = true" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;create-drawer&#39;).hidden = true; showToast(&#39;Department saved.&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Department</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Team Drawer -->
+  <div id="team-drawer" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex justify-end">
+    <div class="bg-light-surface-container-lowest border-l border-light-outline-variant w-full max-w-md p-xl flex flex-col justify-between">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between pb-md border-b border-light-outline-variant">
+          <h3 class="font-headline text-headline-md">Create Team</h3>
+          <button type="button" onclick="document.getElementById(&#39;team-drawer&#39;).hidden = true" aria-label="Close">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label class="font-label text-label-lg">Team Name <span class="text-light-error">*</span></label>
+          <input type="text" placeholder="e.g. FP&amp;A Core" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label class="font-label text-label-lg">Department</label>
+          <select class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+            <option>Finance &amp; Treasury</option>
+            <option>Procurement &amp; Vendors</option>
+            <option>Platform Engineering</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label class="font-label text-label-lg">Team Lead</label>
+          <input type="text" placeholder="e.g. Sarah Lin" class="rounded border border-light-outline-variant px-md py-sm font-body text-body-md">
+        </div>
+      </div>
+      <div class="flex justify-end gap-sm pt-md border-t border-light-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;team-drawer&#39;).hidden = true" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;team-drawer&#39;).hidden = true; showToast(&#39;Team created.&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Create Team</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Member Drawer -->
+  <div id="member-drawer" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex justify-end">
+    <div class="bg-light-surface-container-lowest border-l border-light-outline-variant w-full max-w-md p-xl flex flex-col justify-between">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between pb-md border-b border-light-outline-variant">
+          <h3 class="font-headline text-headline-md">Add Team Member</h3>
+          <button type="button" onclick="document.getElementById(&#39;member-drawer&#39;).hidden = true" aria-label="Close">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label class="font-label text-label-lg">Select User</label>
+          <select class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+            <option>Rachel Torres (r.torres@meridian.io)</option>
+            <option>Noah Patel (n.patel@meridian.io)</option>
+            <option>Chloe Martin (c.martin@meridian.io)</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label class="font-label text-label-lg">Team Role</label>
+          <select class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-md">
+            <option>Specialist</option>
+            <option>Senior Analyst</option>
+            <option>Team Lead</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-sm pt-md border-t border-light-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;member-drawer&#39;).hidden = true" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;member-drawer&#39;).hidden = true; showToast(&#39;Member added to team.&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Add Member</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archive Confirmation Modal -->
+  <div id="confirm-archive" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-center justify-center p-lg">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl max-w-md w-full flex flex-col gap-lg">
+      <h3 class="font-headline text-headline-md">Archive <span id="arch-label">Record</span>?</h3>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Archiving removes this entity from active routing and workflow assignment. Existing members and audit history are preserved.</p>
+      <div class="flex justify-end gap-sm">
+        <button type="button" onclick="document.getElementById(&#39;confirm-archive&#39;).hidden = true" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;confirm-archive&#39;).hidden = true; showToast(&#39;Archived successfully.&#39;)" class="px-lg py-sm rounded bg-light-error text-light-on-error font-label text-label-lg">Confirm archive</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dept-toast" hidden class="fixed bottom-4 right-4 bg-light-inverse-surface text-light-inverse-on-surface px-lg py-sm rounded font-label text-label-lg z-50"></div>
+
+  <script>
+    function switchDept(id, title, btn) {
+      document.querySelectorAll('.dept-panel').forEach(p => p.hidden = true);
+      const target = document.getElementById(id);
+      if (target) target.hidden = false;
+      document.getElementById('dept-id-badge').textContent = id.toUpperCase();
+      document.getElementById('dept-bc').textContent = title;
+      document.querySelectorAll('.dept-tab').forEach(t => {
+        const active = t.getAttribute('data-view') === id;
+        t.className = active
+          ? 'dept-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm'
+          : 'dept-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm';
+      });
+    }
+
+    function setDeptState(val) {
+      ['default', 'loading', 'empty', 'error', 'denied'].forEach(s => {
+        document.getElementById('dept-' + s).hidden = (s !== val);
+      });
+    }
+
+    function filterDepartments() {
+      const q = document.getElementById('dept-search').value.trim().toLowerCase();
+      const bu = document.getElementById('dept-bu-filter').value;
+      let count = 0;
+      document.querySelectorAll('.dept-row').forEach(row => {
+        const matchText = !q || row.dataset.name.includes(q) || row.dataset.code.includes(q) || row.dataset.head.includes(q);
+        const matchBu = bu === 'all' || row.dataset.bu === bu;
+        const show = matchText && matchBu;
+        row.hidden = !show;
+        if (show) count++;
+      });
+      document.getElementById('dept-count-label').textContent = 'Showing ' + count + ' department' + (count === 1 ? '' : 's');
+    }
+
+    function openDeptDetail(name, code, bu, head, loc, teams, members) {
+      document.getElementById('dd-name').textContent = name;
+      document.getElementById('dd-code').textContent = code;
+      document.getElementById('dd-meta').textContent = 'Business Unit: ' + bu + ' · Head: ' + head + ' · Primary Location: ' + loc;
+      document.getElementById('dd-teams-count').textContent = teams;
+      document.getElementById('dd-members-count').textContent = members;
+      switchDept('org-05', 'Department Detail · ' + name);
+    }
+
+    function openTeamDetail(name, code, dept, lead, loc) {
+      document.getElementById('td-name').textContent = name;
+      document.getElementById('td-code').textContent = code;
+      document.getElementById('td-meta').textContent = 'Department: ' + dept + ' · Lead: ' + lead + ' · Location: ' + loc;
+      switchDept('org-08', 'Team Detail · ' + name);
+    }
+
+    function openDeptDrawer(name, bu, head) {
+      document.getElementById('dept-drawer-title').textContent = name ? 'Edit Department' : 'Create Department';
+      document.getElementById('dept-name-input').value = name || '';
+      if (bu) document.getElementById('dept-bu-input').value = bu;
+      document.getElementById('dept-head-input').value = head || '';
+      document.getElementById('create-drawer').hidden = false;
+    }
+
+    function openTeamDrawer() {
+      document.getElementById('team-drawer').hidden = false;
+    }
+
+    function openArchiveConfirm(kind, name) {
+      document.getElementById('arch-label').textContent = kind + ' "' + name + '"';
+      document.getElementById('confirm-archive').hidden = false;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('dept-toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => t.hidden = true, 2200);
+    }
+
+    (function hydrateFromParams() {
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get('view');
+      const bu = params.get('bu');
+      if (bu && document.getElementById('dept-bu-filter')) {
+        const buMap = {
+          'BU-NA': 'North America Commercial',
+          'BU-EMEA': 'EMEA Enterprise Ops',
+          'BU-APAC': 'APAC Growth & Delivery',
+          'BU-GSS': 'Global Shared Services'
+        };
+        if (buMap[bu]) {
+          document.getElementById('dept-bu-filter').value = buMap[bu];
+          filterDepartments();
+        }
+      }
+      const titles = {
+        'org-04': 'Departments',
+        'org-05': 'Department Detail · Finance & Treasury',
+        'org-07': 'Teams',
+        'org-08': 'Team Detail · Treasury Ops'
+      };
+      if (view && titles[view]) {
+        switchDept(view, titles[view]);
+      }
+    })();
+  </script>
+
+  <script>
+    function openMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.hidden = false;
+    }
+    function closeMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.add('-translate-x-full');
+      if (backdrop) backdrop.hidden = true;
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+  </script>
+
+
+</body></html>

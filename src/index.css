@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-prism-jade: #167C78;
+  --color-prism-deep: #172C35;
+  --color-prism-mint: #54B9A5;
+  --color-prism-lime: #B8D957;
+  --color-prism-coral: #E98270;
+  --color-prism-amber: #E3AD4F;
+  --color-prism-orchid: #9278C8;
+  --color-prism-sky: #579CCB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--ph-bg);
+    color: var(--ph-text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ph-bg);
+    color: var(--ph-text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ph-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Dot-grid canvas preserved for WORK-02 console view */
+.dot-canvas {
+  background-color: var(--ph-bg);
+  background-image: radial-gradient(var(--ph-border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Controlled Prism Glass Surface */
+.prism-glass {
+  background: var(--ph-surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--ph-border);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle architectural grid for technical diagrams */
+.prism-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--ph-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ph-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(137, 157, 152, 0.35);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

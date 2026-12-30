@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHELL-01 · Application Shell — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-30 bg-light-inverse-surface/40 lg:hidden"></div>
+
+    <!-- SHELL-01 / SHELL-02 / SHELL-03: Persistent Collapsible Sidebar -->
+    <aside id="shell-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-screen transition-transform duration-surface-enter">
+      <div class="flex flex-col min-h-0">
+        <!-- Brand & Collapse Toggle -->
+        <div class="h-16 px-lg flex items-center justify-between border-b border-light-outline-variant shrink-0">
+          <div class="flex items-center gap-md min-w-0">
+            <span class="w-8 h-8 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-lg shrink-0" data-design-text-token="label-lg">AC</span>
+            <div class="sidebar-text min-w-0">
+              <div class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ADM CON</div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Enterprise Shell</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse or expand sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" onclick="closeMobileNav()" aria-label="Close navigation drawer" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- All 12 ADM CON Modules with Nested Navigation -->
+        <nav aria-label="Primary application navigation" class="p-md flex flex-col gap-xs overflow-y-auto">
+          <!-- 1. Dashboard (with nested items) -->
+          <div>
+            <button type="button" onclick="toggleGroup(&#39;grp-dash&#39;)" class="w-full flex items-center justify-between px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span class="sidebar-text" data-design-text-token="label-lg">Dashboard</span>
+              </span>
+              <span class="sidebar-text material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="grp-dash" class="sidebar-text pl-2xl pr-sm py-xs flex flex-col gap-xs">
+              <a href="#dash-01" onclick="selectRoute(&#39;Dashboard&#39;, &#39;Executive Dashboard&#39;, &#39;DASH-01&#39;)" class="nav-leaf px-sm py-xs rounded font-label text-label-sm text-light-primary bg-light-surface" data-design-text-token="label-sm">Executive Overview</a>
+              <a href="#dash-02" onclick="selectRoute(&#39;Dashboard&#39;, &#39;Operational Dashboard&#39;, &#39;DASH-02&#39;)" class="nav-leaf px-sm py-xs rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Operational Metrics</a>
+              <a href="#dash-05" onclick="selectRoute(&#39;Dashboard&#39;, &#39;Reports Overview&#39;, &#39;DASH-05&#39;)" class="nav-leaf px-sm py-xs rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Reports &amp; Exports</a>
+            </div>
+          </div>
+
+          <!-- 2. Organization (nested) -->
+          <div>
+            <button type="button" onclick="toggleGroup(&#39;grp-org&#39;)" class="w-full flex items-center justify-between px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+                <span class="sidebar-text" data-design-text-token="label-lg">Organization</span>
+              </span>
+              <span class="sidebar-text material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </button>
+            <div id="grp-org" hidden class="sidebar-text pl-2xl pr-sm py-xs flex flex-col gap-xs">
+              <a href="#org-03" onclick="selectRoute(&#39;Organization&#39;, &#39;Business Units&#39;, &#39;ORG-03&#39;)" class="px-sm py-xs rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Business Units</a>
+              <a href="#org-04" onclick="selectRoute(&#39;Organization&#39;, &#39;Departments&#39;, &#39;ORG-04&#39;)" class="px-sm py-xs rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Departments &amp; Teams</a>
+            </div>
+          </div>
+
+          <!-- 3. User Management -->
+          <a href="#iam-01" onclick="selectRoute(&#39;User Management&#39;, &#39;User Directory&#39;, &#39;IAM-01&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">User Management</span>
+          </a>
+
+          <!-- 4. Roles & Permissions -->
+          <a href="#iam-06" onclick="selectRoute(&#39;Roles &amp; Permissions&#39;, &#39;Permission Matrix&#39;, &#39;IAM-08&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Roles &amp; Permissions</span>
+          </a>
+
+          <!-- 5. Workflows & Tasks -->
+          <a href="#work-01" onclick="selectRoute(&#39;Workflows &amp; Tasks&#39;, &#39;Approval Inbox&#39;, &#39;WORK-04&#39;)" class="flex items-center justify-between px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span class="sidebar-text" data-design-text-token="label-lg">Workflows &amp; Tasks</span>
+            </span>
+            <span class="sidebar-text px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">7</span>
+          </a>
+
+          <!-- 6. Notifications -->
+          <a href="#comm-01" onclick="selectRoute(&#39;Notifications&#39;, &#39;Notification Inbox&#39;, &#39;COMM-01&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Notifications</span>
+          </a>
+
+          <!-- 7. Documents -->
+          <a href="#doc-01" onclick="selectRoute(&#39;Documents&#39;, &#39;Document Library&#39;, &#39;DOC-01&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Documents</span>
+          </a>
+
+          <!-- 8. Audit & Security -->
+          <a href="#sec-01" onclick="selectRoute(&#39;Audit &amp; Security&#39;, &#39;Audit Log&#39;, &#39;SEC-02&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Audit &amp; Security</span>
+          </a>
+
+          <!-- 9. Platform Administration -->
+          <a href="#sys-01" onclick="selectRoute(&#39;Platform Administration&#39;, &#39;Tenant Directory&#39;, &#39;SYS-02&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Platform Administration</span>
+          </a>
+
+          <!-- 10. Billing & Subscriptions -->
+          <a href="#bill-01" onclick="selectRoute(&#39;Billing &amp; Subscriptions&#39;, &#39;Subscription Overview&#39;, &#39;BILL-01&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Billing &amp; Subscriptions</span>
+          </a>
+
+          <!-- 11. Personal Settings -->
+          <a href="#set-01" onclick="selectRoute(&#39;Personal Settings&#39;, &#39;My Profile&#39;, &#39;SET-01&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Personal Settings</span>
+          </a>
+
+          <!-- 12. Help & Support -->
+          <a href="#help-01" onclick="selectRoute(&#39;Help &amp; Support&#39;, &#39;Help Center&#39;, &#39;HELP-01&#39;)" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+            <span class="sidebar-text" data-design-text-token="label-lg">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-text p-lg border-t border-light-outline-variant flex items-center justify-between">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Shell ID</span>
+        <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">SHELL-01</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Header -->
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg lg:px-2xl flex items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-md min-w-0">
+          <!-- Mobile Drawer Trigger -->
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- SHELL-04: Workspace Selector -->
+          <div class="relative">
+            <label for="shell-workspace" class="sr-only">Active Workspace</label>
+            <select id="shell-workspace" class="appearance-none rounded border border-light-outline-variant bg-light-surface pl-md pr-8 pr-2xl py-xs font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option>Meridian Global HQ</option>
+              <option>EMEA Operations</option>
+              <option>APAC Commercial</option>
+            </select>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+          </div>
+
+          <!-- SHELL-08: Breadcrumb Navigation -->
+          <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-xs font-body text-body-sm text-light-on-surface-variant">
+            <span id="bc-module" data-design-text-token="body-sm">Dashboard</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span id="bc-page" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Executive Overview</span>
+          </nav>
+        </div>
+
+        <!-- Global Search, Notifications, Help, User Profile -->
+        <div class="flex items-center gap-sm relative">
+          <!-- SHELL-05 / SHELL-10: Global Search Trigger -->
+          <button type="button" onclick="togglePopover(&#39;global-search-modal&#39;)" class="hidden sm:flex items-center justify-between gap-lg w-60 px-md py-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:border-light-outline transition-colors duration-state-change">
+            <span class="flex items-center gap-sm font-body text-body-sm" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+              Search modules...
+            </span>
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">⌘K</span>
+          </button>
+
+          <!-- SHELL-06: Notification Center Trigger -->
+          <button type="button" onclick="togglePopover(&#39;popover-notifications&#39;)" aria-label="Notification center" class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          </button>
+
+          <!-- SHELL-09: Help Menu Trigger -->
+          <button type="button" onclick="togglePopover(&#39;popover-help&#39;)" aria-label="Help menu" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+          </button>
+
+          <!-- SHELL-07: User Profile Menu Trigger -->
+          <button type="button" onclick="togglePopover(&#39;popover-profile&#39;)" class="flex items-center gap-sm pl-sm border-l border-light-outline-variant text-left">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">EV</span>
+            <div class="hidden xl:block">
+              <div class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Elena Vance</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Organization Admin</div>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Notification Popover -->
+          <div id="popover-notifications" hidden class="absolute right-16 top-12 w-80 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col gap-md z-30">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-sm">
+              <span class="font-title text-title-md">Notifications</span>
+              <span class="font-label text-label-sm text-light-primary">3 unread</span>
+            </div>
+            <div class="flex flex-col gap-sm font-body text-body-sm">
+              <div class="p-sm rounded bg-light-surface">Approval #4092 assigned to your queue · 12m ago</div>
+              <div class="p-sm rounded bg-light-surface">EMEA workspace SSO certificate renewed · 2h ago</div>
+            </div>
+          </div>
+
+          <!-- Help Popover -->
+          <div id="popover-help" hidden class="absolute right-10 top-12 w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-md flex flex-col gap-xs z-30 font-body text-body-sm">
+            <a href="#help-01" class="px-sm py-xs rounded hover:bg-light-surface">Documentation &amp; Guides</a>
+            <a href="#help-03" class="px-sm py-xs rounded hover:bg-light-surface">Support Tickets</a>
+            <a href="#help-05" class="px-sm py-xs rounded hover:bg-light-surface">Keyboard Shortcuts (⌘K)</a>
+          </div>
+
+          <!-- Profile Popover -->
+          <div id="popover-profile" hidden class="absolute right-0 top-12 w-60 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-md flex flex-col gap-xs z-30 font-body text-body-sm">
+            <div class="px-sm py-xs border-b border-light-outline-variant mb-xs">
+              <div class="font-label text-label-lg">Elena Vance</div>
+              <div class="text-light-on-surface-variant">elena.vance@meridian.io</div>
+            </div>
+            <a href="#set-01" class="px-sm py-xs rounded hover:bg-light-surface">My Profile</a>
+            <a href="#set-03" class="px-sm py-xs rounded hover:bg-light-surface">Security &amp; MFA</a>
+            <a href="#auth-01" class="px-sm py-xs rounded text-light-error hover:bg-light-error-container">Sign out</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Container (Shell Canvas Slot — No Module-Specific Content) -->
+      <main class="flex-1 p-lg lg:p-2xl max-w-[1440px] w-full mx-auto flex flex-col gap-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md pb-lg border-b border-light-outline-variant">
+          <div>
+            <div id="slot-id" class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">ACTIVE ROUTE · DASH-01</div>
+            <h1 id="slot-title" class="font-headline text-headline-lg text-light-on-surface mt-xs" data-design-text-token="headline-lg">Executive Overview</h1>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Shell Slot Ready</span>
+          </div>
+        </div>
+
+        <section class="flex-1 border border-dashed border-light-outline rounded-lg bg-light-surface-container-lowest p-3xl flex flex-col items-center justify-center text-center gap-md">
+          <span class="material-symbols-outlined text-[32px] text-light-primary" aria-hidden="true">view_quilt</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Reusable Main Content Container</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-lg text-pretty" data-design-text-token="body-md">
+            All 119 ADM CON screens render inside this invariant shell. Select any module in the sidebar, toggle the collapsed rail, switch workspaces, or open global search and notifications to verify shell states.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Search / Command Palette Modal -->
+  <div id="global-search-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-start justify-center pt-4xl p-lg">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg w-full max-w-lg overflow-hidden">
+      <div class="flex items-center gap-md px-lg py-md border-b border-light-outline-variant">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">search</span>
+        <input type="search" placeholder="Jump to module, screen ID, or user..." class="w-full border-none p-0 bg-transparent font-body text-body-md focus:ring-0">
+        <button type="button" onclick="togglePopover(&#39;global-search-modal&#39;)" class="font-mono text-mono-sm text-light-on-surface-variant px-xs py-xs rounded border border-light-outline-variant">ESC</button>
+      </div>
+      <div class="p-md flex flex-col gap-xs font-body text-body-sm">
+        <div class="px-sm py-xs font-label text-label-sm text-light-on-surface-variant uppercase">Quick Jump</div>
+        <button type="button" onclick="selectRoute(&#39;User Management&#39;, &#39;User Directory&#39;, &#39;IAM-01&#39;); togglePopover(&#39;global-search-modal&#39;);" class="w-full text-left px-md py-sm rounded hover:bg-light-surface flex items-center justify-between">
+          <span>IAM-01 · User Directory</span><span class="font-mono text-mono-sm text-light-on-surface-variant">Users</span>
+        </button>
+        <button type="button" onclick="selectRoute(&#39;Roles &amp; Permissions&#39;, &#39;Permission Matrix&#39;, &#39;IAM-08&#39;); togglePopover(&#39;global-search-modal&#39;);" class="w-full text-left px-md py-sm rounded hover:bg-light-surface flex items-center justify-between">
+          <span>IAM-08 · Permission Matrix</span><span class="font-mono text-mono-sm text-light-on-surface-variant">RBAC</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleDesktopSidebar() {
+      const aside = document.getElementById('shell-sidebar');
+      const icon = document.getElementById('collapse-icon');
+      const texts = aside.querySelectorAll('.sidebar-text');
+      const isCollapsed = aside.classList.contains('lg:w-20');
+      if (isCollapsed) {
+        aside.classList.remove('lg:w-20');
+        aside.classList.add('w-64');
+        texts.forEach(t => t.classList.remove('lg:hidden'));
+        icon.textContent = 'chevron_left';
+      } else {
+        aside.classList.remove('w-64');
+        aside.classList.add('lg:w-20');
+        texts.forEach(t => t.classList.add('lg:hidden'));
+        icon.textContent = 'chevron_right';
+      }
+    }
+
+    function openMobileNav() {
+      document.getElementById('shell-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-backdrop').hidden = false;
+    }
+
+    function closeMobileNav() {
+      document.getElementById('shell-sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').hidden = true;
+    }
+
+    function toggleGroup(id) {
+      const el = document.getElementById(id);
+      el.hidden = !el.hidden;
+    }
+
+    function selectRoute(mod, page, id) {
+      document.getElementById('bc-module').textContent = mod;
+      document.getElementById('bc-page').textContent = page;
+      document.getElementById('slot-id').textContent = 'ACTIVE ROUTE · ' + id;
+      document.getElementById('slot-title').textContent = page;
+      closeMobileNav();
+    }
+
+    function togglePopover(id) {
+      const ids = ['popover-notifications', 'popover-help', 'popover-profile', 'global-search-modal'];
+      ids.forEach(other => {
+        if (other !== id) document.getElementById(other).hidden = true;
+      });
+      const el = document.getElementById(id);
+      el.hidden = !el.hidden;
+    }
+  </script>
+
+
+</body></html>

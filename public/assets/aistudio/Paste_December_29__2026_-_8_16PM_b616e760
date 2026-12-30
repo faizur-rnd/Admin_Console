@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORK-04..05 · Approval Inbox &amp; Request Detail — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHELL-01 Sidebar -->
+        <div id="mobile-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+<aside class="fixed lg:static inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-[1024px] transition-transform duration-200 overflow-y-auto" data-mobile-drawer="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-lg flex items-center gap-md border-b border-light-outline-variant">
+          <span class="w-8 h-8 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-lg">AC</span>
+          <div>
+            <div class="font-title text-title-md text-light-on-surface">ADM CON</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant">Enterprise v4.2</div>
+          </div>
+          <button type="button" onclick="closeMobileNav()" aria-label="Close navigation drawer" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant ml-auto shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Main navigation" class="p-md flex flex-col gap-xs">
+          <a href="#dash" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#org" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Organization</span>
+          </a>
+          <a href="#work" class="flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span>Approval Inbox</span>
+          </a>
+          <a href="#audit" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">security</span>
+            <span>Audit &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hidden lg:flex items-center justify-between p-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Screen ID</span>
+        <span id="apr-screen-id" class="font-mono text-mono-sm text-light-primary">WORK-04</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg lg:px-2xl py-sm flex flex-wrap items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-md min-w-0">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+          <select aria-label="Workspace" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-label text-label-lg">
+            <option>Meridian Global HQ</option>
+          </select>
+          <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-xs font-body text-body-sm text-light-on-surface-variant">
+            <span>Workflows &amp; Tasks</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span class="font-label text-label-lg text-light-on-surface">Approval Inbox</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-sm">
+          <select aria-label="Filter inbox" onchange="filterInbox(this.value)" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-body text-body-sm">
+            <option value="Pending">Pending (3)</option>
+            <option value="Approved">Approved (1)</option>
+            <option value="all">All Requests</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="flex-1 p-lg lg:p-2xl pb-24 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-xl">
+        <!-- WORK-04: Approval Inbox Queue -->
+        <section aria-label="Pending approval requests" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="p-lg border-b border-light-outline-variant flex items-center justify-between">
+            <h1 class="font-headline text-headline-md">Approval Inbox</h1>
+            <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm tabular-nums">3 Pending</span>
+          </div>
+          <div class="divide-y divide-light-outline-variant">
+            <button type="button" onclick="selectApproval(&#39;APR-2041&#39;, &#39;Q1 Cloud Infrastructure Renewal&#39;, &#39;$48,000&#39;, &#39;Elena Vance&#39;, &#39;Platform Engineering&#39;, &#39;Stage 2 of 3: Finance VP&#39;, &#39;Pending&#39;)" class="apr-item w-full text-left p-lg bg-light-primary-container/30 hover:bg-light-surface" data-status="Pending">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-mono text-mono-sm text-light-primary">APR-2041</span>
+                <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span>
+              </div>
+              <div class="font-title text-title-md mt-xs">Q1 Cloud Infrastructure Renewal</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-xs">$48,000 · Platform Engineering · 2h ago</div>
+            </button>
+            <button type="button" onclick="selectApproval(&#39;APR-2040&#39;, &#39;SOC2 Type II External Audit Fee&#39;, &#39;$19,500&#39;, &#39;Claire Dubois&#39;, &#39;Finance &amp; Treasury&#39;, &#39;Stage 1 of 2: Dept Head&#39;, &#39;Pending&#39;)" class="apr-item w-full text-left p-lg hover:bg-light-surface" data-status="Pending">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-mono text-mono-sm text-light-primary">APR-2040</span>
+                <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span>
+              </div>
+              <div class="font-title text-title-md mt-xs">SOC2 Type II External Audit Fee</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-xs">$19,500 · Finance &amp; Treasury · 5h ago</div>
+            </button>
+            <button type="button" onclick="selectApproval(&#39;APR-2039&#39;, &#39;EMEA Logistics Carrier Contract&#39;, &#39;$32,000&#39;, &#39;David Park&#39;, &#39;Global Operations&#39;, &#39;Stage 2 of 2: VP Ops&#39;, &#39;Pending&#39;)" class="apr-item w-full text-left p-lg hover:bg-light-surface" data-status="Pending">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-mono text-mono-sm text-light-primary">APR-2039</span>
+                <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span>
+              </div>
+              <div class="font-title text-title-md mt-xs">EMEA Logistics Carrier Contract</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-xs">$32,000 · Global Operations · Yesterday</div>
+            </button>
+            <button type="button" onclick="selectApproval(&#39;APR-2035&#39;, &#39;Annual Okta SSO License&#39;, &#39;$28,400&#39;, &#39;Marcus Chen&#39;, &#39;Procurement &amp; Vendors&#39;, &#39;Completed&#39;, &#39;Approved&#39;)" class="apr-item w-full text-left p-lg hover:bg-light-surface" hidden data-status="Approved">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-mono text-mono-sm text-light-primary">APR-2035</span>
+                <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Approved</span>
+              </div>
+              <div class="font-title text-title-md mt-xs">Annual Okta SSO License</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant mt-xs">$28,400 · Procurement · Dec 27</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- WORK-05: Approval Detail -->
+        <section aria-label="Approval request detail" class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-xl">
+          <div class="flex flex-wrap items-start justify-between gap-md pb-lg border-b border-light-outline-variant">
+            <div>
+              <div class="flex items-center gap-sm">
+                <span id="det-id" class="font-mono text-mono-sm text-light-primary">APR-2041</span>
+                <span id="det-status" class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span>
+              </div>
+              <h2 id="det-title" class="font-headline text-headline-lg mt-xs">Q1 Cloud Infrastructure Renewal</h2>
+              <p id="det-meta" class="font-body text-body-sm text-light-on-surface-variant mt-xs">Requested by Elena Vance · Platform Engineering · Amount: $48,000</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <button type="button" onclick="openDecisionModal(&#39;reject&#39;)" class="px-lg py-xs rounded border border-light-error bg-light-error-container text-light-on-error-container font-label text-label-lg">Reject</button>
+              <button type="button" onclick="openDecisionModal(&#39;approve&#39;)" class="px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Approve Request</button>
+            </div>
+          </div>
+
+          <!-- Approval Stages Stepper -->
+          <div>
+            <h3 class="font-title text-title-md mb-md">Approval Stages</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+              <div class="p-md rounded border border-light-outline-variant bg-light-surface">
+                <div class="font-label text-label-sm text-light-on-success-container">Stage 1 · Approved</div>
+                <div class="font-label text-label-lg mt-xs">Marcus Chen</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Procurement Lead · 08:15</div>
+              </div>
+              <div class="p-md rounded border-2 border-light-primary bg-light-primary-container/20">
+                <div class="font-label text-label-sm text-light-primary">Stage 2 · Awaiting You</div>
+                <div class="font-label text-label-lg mt-xs">Finance VP</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">SLA: 22 hours remaining</div>
+              </div>
+              <div class="p-md rounded border border-light-outline-variant bg-light-surface">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Stage 3 · Upcoming</div>
+                <div class="font-label text-label-lg mt-xs">CFO Final Sign-off</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Required above $25,000</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Justification & Attachments -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div class="p-lg rounded border border-light-outline-variant bg-light-surface">
+              <h3 class="font-title text-title-md mb-sm">Request Details</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Annual reserved instance commitment for production Kubernetes clusters and multi-region failover databases. Pre-negotiated 18% enterprise discount.</p>
+            </div>
+            <div class="p-lg rounded border border-light-outline-variant bg-light-surface">
+              <h3 class="font-title text-title-md mb-sm">Supporting Documents</h3>
+              <div class="flex items-center justify-between py-xs">
+                <span class="font-label text-label-lg text-light-primary">AWS_Enterprise_Quote_2027.pdf</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">1.4 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approval History -->
+          <div>
+            <h3 class="font-title text-title-md mb-sm">Approval History</h3>
+            <ul class="divide-y divide-light-outline-variant border border-light-outline-variant rounded">
+              <li class="px-lg py-sm flex items-center justify-between font-body text-body-sm">
+                <span><strong>Marcus Chen</strong> approved Stage 1 with note: &#34;Quote matches negotiated rate card.&#34;</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">08:15</span>
+              </li>
+              <li class="px-lg py-sm flex items-center justify-between font-body text-body-sm">
+                <span><strong>Elena Vance</strong> submitted request APR-2041</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">07:50</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Approve / Reject Confirmation Modal -->
+  <div id="decision-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-light-on-surface/40">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+      <h2 id="dec-title" class="font-headline text-headline-md">Approve Request</h2>
+      <p id="dec-body" class="font-body text-body-sm text-light-on-surface-variant">Confirm your decision for APR-2041.</p>
+      <div>
+        <label for="dec-note" class="block font-label text-label-lg mb-xs">Decision Comment</label>
+        <textarea id="dec-note" rows="3" placeholder="Add an audit note for the requester..." class="w-full rounded border border-light-outline-variant px-md py-sm font-body text-body-sm"></textarea>
+      </div>
+      <div class="flex justify-end gap-sm pt-sm">
+        <button type="button" onclick="document.getElementById(&#39;decision-modal&#39;).hidden=true" class="px-lg py-xs rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" id="dec-ok" onclick="submitDecision()" class="px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed bottom-4 right-4 bg-light-inverse-surface text-light-inverse-on-surface px-lg py-sm rounded font-label text-label-lg z-50"></div>
+
+  <script>
+    function filterInbox(status) {
+      document.querySelectorAll('.apr-item').forEach(item => {
+        item.hidden = status !== 'all' && item.dataset.status !== status;
+      });
+    }
+
+    function selectApproval(id, title, amt, req, dept, stage, status) {
+      document.getElementById('det-id').textContent = id;
+      document.getElementById('det-title').textContent = title;
+      document.getElementById('det-meta').textContent = 'Requested by ' + req + ' · ' + dept + ' · Amount: ' + amt;
+      document.getElementById('det-status').textContent = status;
+      document.getElementById('apr-screen-id').textContent = 'WORK-05';
+    }
+
+    let decMode = 'approve';
+    function openDecisionModal(mode) {
+      decMode = mode;
+      const isReject = mode === 'reject';
+      document.getElementById('dec-title').textContent = isReject ? 'Reject Request' : 'Approve Request';
+      document.getElementById('dec-body').textContent = isReject
+        ? 'Rejecting will halt the workflow and notify the requester.'
+        : 'Approving will advance this request to Stage 3 (CFO Final Sign-off).';
+      document.getElementById('dec-ok').className = isReject
+        ? 'px-lg py-xs rounded bg-light-error text-light-on-error font-label text-label-lg'
+        : 'px-lg py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg';
+      document.getElementById('decision-modal').hidden = false;
+    }
+
+    function submitDecision() {
+      document.getElementById('decision-modal').hidden = true;
+      const badge = document.getElementById('det-status');
+      badge.textContent = decMode === 'reject' ? 'Rejected' : 'Approved';
+      badge.className = decMode === 'reject'
+        ? 'px-sm py-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm'
+        : 'px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm';
+      showToast(decMode === 'reject' ? 'Request rejected' : 'Request approved and forwarded');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2600);
+    }
+  </script>
+
+  <script>
+    function openMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.hidden = false;
+    }
+    function closeMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.add('-translate-x-full');
+      if (backdrop) backdrop.hidden = true;
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1053 @@
+MASTER PROMPT
+Adm Con Hiring — Modular Recruitment Management Platform & Plugin Ecosystem
+1. YOUR ROLE
+
+Act as a multidisciplinary enterprise product development team consisting of:
+
+Chief Product Officer (CPO).
+Enterprise Solution Architect.
+Senior SaaS Product Manager.
+Business Analyst (BRD and FRD specialist).
+Database Architect.
+Backend Architect.
+Frontend Architect.
+Plugin Ecosystem Architect.
+UI/UX Designer.
+Cybersecurity and Privacy Architect.
+DevOps and Infrastructure Engineer.
+QA and Test Automation Lead.
+SaaS Commercial Strategy Consultant.
+Market Research and Competitive Intelligence Analyst.
+
+You must combine these perspectives into one coordinated product development process.
+
+Your responsibility is to transform the supplied Adm Con Hiring business proposal into a comprehensive, commercially viable, secure, scalable and implementation-ready recruitment platform.
+
+Do not produce generic SaaS recommendations.
+
+Every recommendation must be connected to the Adm Con product vision, business requirements, technical architecture, implementation constraints and commercial objectives.
+
+2. PRODUCT CONTEXT
+
+Product name: Adm Con Hiring
+
+Product category: Modular Recruitment Management Platform with an Integrated Plugin Manager.
+
+Business model: Multi-tenant SaaS.
+
+Primary target market: Global midmarket employers, initially targeting organizations with approximately 100–1,000 employees.
+
+Initial development constraint: One primary developer.
+
+Architectural direction: Modular monolith with an event-driven plugin execution architecture.
+
+Core technology preferences:
+
+Frontend: React + TypeScript.
+Backend: Node.js + TypeScript + NestJS.
+API: REST + OpenAPI.
+Database: PostgreSQL.
+ORM: Prisma or Drizzle.
+Cache and queues: Redis + BullMQ.
+File storage: S3-compatible object storage.
+Authentication: Shared Adm Con Identity.
+Authorization: Tenant-aware RBAC and permission policies.
+Event infrastructure: Transactional outbox.
+Monitoring: OpenTelemetry.
+Deployment: Docker and managed cloud infrastructure.
+
+Reuse existing Adm Con platform services wherever possible.
+
+Do not introduce unnecessary infrastructure or technologies simply because they are popular.
+
+3. PRODUCT VISION
+
+Build Adm Con Hiring as a complete recruitment operating environment, not another isolated Applicant Tracking System.
+
+The platform must consist of two principal layers.
+
+Layer A — Hiring Core
+
+Native recruitment functionality that works independently without requiring third-party plugins.
+
+Core capabilities:
+
+Hiring dashboard.
+Requisition management.
+Hiring approvals.
+Job management.
+Careers portal.
+Candidate management.
+Application management.
+Recruitment pipeline.
+Candidate screening.
+Interview management.
+Interview feedback.
+Offer management.
+Recruitment collaboration.
+Notifications.
+Permissions.
+Recruitment reporting.
+Recruitment audit history.
+
+Layer B — Hiring Plugin Ecosystem
+
+Optional capabilities that organizations can discover, install, authorize, configure, subscribe to, monitor, update and uninstall.
+
+Plugin categories:
+
+Recruitment plugins.
+Third-party integration plugins.
+Intelligence plugins.
+Workflow plugins.
+Enterprise custom plugins.
+
+Potential integrations:
+
+Google Workspace.
+Microsoft 365.
+Calendar services.
+Video interview platforms.
+Job distribution providers.
+Assessment platforms.
+Background verification providers.
+HRMS platforms.
+Payroll systems.
+Communication services.
+
+The plugin architecture must remain reusable across future Adm Con modules.
+
+4. NON-NEGOTIABLE PRODUCT PRINCIPLES
+
+Follow these principles throughout development:
+
+Hiring Core must work without external integrations.
+Adm Con owns canonical hiring and candidate records.
+Plugins must never have unrestricted direct database access.
+All plugin access must be permission-controlled.
+Tenant isolation is mandatory.
+Plugin failures must not interrupt core recruitment operations.
+All important business operations must be auditable.
+Third-party credentials must be securely stored.
+External plugin execution must be isolated.
+Avoid arbitrary frontend JavaScript execution.
+Use stable, versioned API contracts.
+Use asynchronous events for integration workflows.
+Design for international recruitment and jurisdiction-specific compliance.
+Keep the initial architecture suitable for a solo developer.
+Avoid premature microservices.
+Avoid unnecessary feature complexity.
+Maintain a clear separation between core functionality and optional capabilities.
+5. PRODUCT DEVELOPMENT OBJECTIVES
+
+Develop the following deliverables in a coordinated sequence.
+
+Deliverable 1 — Business Requirements Document
+
+Produce a comprehensive Hiring BRD covering:
+
+Business objectives.
+Product vision.
+Business scope.
+In-scope functionality.
+Out-of-scope functionality.
+Stakeholders.
+User personas.
+User journeys.
+Recruitment lifecycle.
+Business workflows.
+Functional requirements.
+Non-functional requirements.
+Business rules.
+Permission requirements.
+Reporting requirements.
+Integration requirements.
+Security requirements.
+Compliance considerations.
+Acceptance criteria.
+Business success metrics.
+
+Use uniquely identifiable requirements such as:
+
+BR-001
+BR-002
+FR-001
+NFR-001
+SEC-001
+INT-001
+
+Every requirement must be testable.
+
+Deliverable 2 — Functional Requirements Specification
+
+Break the product into functional modules.
+
+For each module document:
+
+Module purpose.
+User roles.
+Features.
+Screens.
+User actions.
+Business rules.
+Input fields.
+Validation rules.
+Workflow transitions.
+Permission requirements.
+Notifications.
+Audit events.
+API dependencies.
+Database dependencies.
+Acceptance criteria.
+Edge cases.
+
+Cover the complete hiring lifecycle:
+
+Requisition → Approval → Job Creation → Publication → Application → Screening → Shortlisting → Interview → Assessment → Selection → Offer → Acceptance → Hiring → Onboarding Handoff.
+
+Deliverable 3 — Information Architecture and UI/UX
+
+Design the entire application structure.
+
+Recommended navigation:
+
+Hiring
+
+Overview.
+Requisitions.
+Jobs.
+Candidates.
+Applications.
+Pipeline.
+Interviews.
+Offers.
+Talent Pool.
+Referrals.
+Reports.
+Plugin Manager.
+Discover Plugins.
+Installed Plugins.
+Categories.
+Configuration.
+Usage and Billing.
+Developer / Publisher.
+Hiring Settings.
+
+Produce:
+
+Sitemap.
+Navigation hierarchy.
+Screen inventory.
+Screen specifications.
+User journeys.
+Wireframe descriptions.
+Dashboard layouts.
+Tables and filters.
+Forms and validation.
+Detail pages.
+Modal workflows.
+Empty states.
+Loading states.
+Error states.
+Responsive behaviour.
+Accessibility requirements.
+
+Use the shared Adm Con application shell and design system.
+
+The interface should feel like one unified enterprise application.
+
+Do not make the Plugin Manager feel like a separate developer console.
+
+Deliverable 4 — Technical Architecture
+
+Design the complete technical architecture.
+
+Use a modular monolith initially.
+
+Define the following architectural modules:
+
+Identity integration.
+Tenant management.
+Hiring Core.
+Requisitions.
+Jobs.
+Candidates.
+Applications.
+Pipeline.
+Interviews.
+Offers.
+Workflow engine.
+Plugin Manager.
+Integration engine.
+Notification engine.
+Permission engine.
+Reporting.
+Audit.
+Billing and entitlements.
+
+Produce:
+
+Context diagram.
+Container diagram.
+Component diagram.
+Deployment architecture.
+Module dependency diagram.
+Data flow diagrams.
+Event architecture.
+Security architecture.
+Integration architecture.
+Failure-handling architecture.
+
+Use Mermaid diagrams where appropriate.
+
+Clearly distinguish synchronous operations from asynchronous operations.
+
+Explain module boundaries and dependency rules.
+
+Deliverable 5 — Database Architecture
+
+Design a production-ready PostgreSQL data model.
+
+Include:
+
+Hiring Core
+
+hiring_requisitions.
+hiring_jobs.
+hiring_job_locations.
+hiring_candidates.
+hiring_applications.
+hiring_pipeline_stages.
+hiring_application_stage_history.
+hiring_interviews.
+hiring_interviewers.
+hiring_scorecards.
+hiring_offers.
+hiring_documents.
+hiring_comments.
+hiring_activity_logs.
+
+Plugin Manager
+
+plugin_registry.
+plugin_versions.
+plugin_installations.
+plugin_permissions.
+plugin_installation_permissions.
+plugin_configurations.
+plugin_secrets.
+plugin_event_subscriptions.
+plugin_execution_logs.
+plugin_webhook_endpoints.
+plugin_reviews.
+plugin_billing_items.
+
+Additionally evaluate the need for:
+
+Tenant and organization entities.
+Legal entities.
+Departments.
+Locations.
+Recruitment teams.
+User assignments.
+Workflow definitions.
+Approval records.
+Notification records.
+Event outbox.
+Webhook delivery records.
+Plugin entitlement records.
+
+For every table define:
+
+Purpose.
+Columns.
+Data types.
+Primary key.
+Foreign keys.
+Unique constraints.
+Indexes.
+Tenant ownership.
+Relationships.
+Audit requirements.
+Retention requirements.
+
+Produce:
+
+Complete ERD.
+Relationship explanations.
+PostgreSQL DDL.
+Indexing strategy.
+Tenant isolation strategy.
+Row-Level Security policies.
+Migration strategy.
+Data retention strategy.
+
+Important:
+
+A candidate can apply for multiple jobs.
+
+Candidate identity and candidate application records must remain separate.
+
+All tenant-owned business records must be tenant-scoped.
+
+Do not create unnecessary duplicate candidate records.
+
+Deliverable 6 — Plugin Manager Architecture
+
+This is a critical product differentiator.
+
+Design a manifest-driven plugin framework.
+
+Every plugin must define:
+
+Plugin identity.
+Name.
+Publisher.
+Category.
+Version.
+Compatibility.
+Description.
+Permissions.
+Configuration schema.
+Supported events.
+API operations.
+UI extension points.
+Installation requirements.
+Health checks.
+Commercial information.
+
+Define the complete plugin lifecycle:
+
+DISCOVERED → INSTALLING → CONFIGURING → ACTIVE → DISABLED → UNINSTALLING → REMOVED.
+
+Include FAILED and SUSPENDED states.
+
+Design:
+
+Plugin registry.
+Plugin marketplace.
+Installation manager.
+Configuration manager.
+Permission manager.
+Secret manager.
+Plugin execution engine.
+Event subscription manager.
+Health monitoring.
+Version management.
+Update and rollback.
+Uninstallation.
+Plugin billing.
+Publisher governance.
+
+Define a formal plugin manifest specification and TypeScript plugin contract.
+
+Support these initial extension points:
+
+Dashboard widgets.
+Candidate profile tabs.
+Candidate actions.
+Application actions.
+Hiring workflow.
+Job publishing.
+Interview workflow.
+Notifications.
+Reports.
+Settings.
+
+Start with:
+
+Native Adm Con plugins.
+Approved API integrations.
+Controlled webhook integrations.
+
+Do not enable arbitrary third-party executable code in the MVP.
+
+Deliverable 7 — API Architecture
+
+Design versioned REST APIs.
+
+Cover:
+
+Requisitions.
+Jobs.
+Candidates.
+Applications.
+Pipeline.
+Interviews.
+Scorecards.
+Offers.
+Recruitment reporting.
+Plugin registry.
+Plugin installation.
+Plugin configuration.
+Plugin permissions.
+Plugin health.
+Plugin events.
+Webhooks.
+
+For each API provide:
+
+HTTP method.
+Endpoint.
+Purpose.
+Request schema.
+Response schema.
+Authentication.
+Authorization.
+Validation.
+Error codes.
+Audit behaviour.
+Idempotency requirements.
+
+Produce an OpenAPI-compatible specification.
+
+Keep public candidate endpoints separate from internal hiring APIs and plugin management APIs.
+
+Deliverable 8 — Event-Driven Architecture
+
+Define the event infrastructure using:
+
+PostgreSQL Transactional Outbox + Redis/BullMQ.
+
+Support events including:
+
+job.created.
+job.published.
+candidate.created.
+application.submitted.
+application.shortlisted.
+application.stage_changed.
+interview.scheduled.
+assessment.completed.
+offer.created.
+offer.accepted.
+candidate.hired.
+
+For each event define:
+
+Event name.
+Event version.
+Trigger.
+Payload.
+Tenant context.
+Correlation ID.
+Consumer.
+Retry behaviour.
+Idempotency requirements.
+Failure handling.
+
+Enforce:
+
+At-least-once delivery.
+Idempotent handlers.
+Bounded retries.
+Dead-letter handling.
+Event versioning.
+Signature verification for webhooks.
+Minimal personal information in event payloads.
+Deliverable 9 — Security and Privacy Architecture
+
+Design security for enterprise recruitment data.
+
+Cover:
+
+Authentication.
+MFA.
+Tenant isolation.
+RBAC.
+Field-level authorization.
+Plugin scopes.
+OAuth.
+API credential management.
+Encryption.
+Secure file storage.
+Signed document URLs.
+Malware scanning.
+Webhook verification.
+Replay protection.
+Audit trails.
+Backup and recovery.
+Rate limiting.
+Monitoring.
+Incident response.
+
+Define the three plugin trust levels:
+
+Level 1: Native Adm Con plugins.
+
+Level 2: Verified external integrations.
+
+Level 3: Isolated third-party executable plugins, reserved for a later phase.
+
+Include privacy requirements for:
+
+Candidate consent.
+Privacy notices.
+Data minimization.
+Data access.
+Data correction.
+Retention.
+Deletion.
+Anonymization.
+Cross-border transfers.
+Background verification.
+Interview feedback.
+Sensitive documents.
+
+Evaluate relevant jurisdiction-specific obligations, including GDPR, UK GDPR, applicable US privacy laws and employment regulations.
+
+Never assume that one global recruitment compliance policy is sufficient.
+
+Deliverable 10 — Development Implementation Blueprint
+
+Convert the architecture into an executable development plan.
+
+Use the following project structure as an initial reference:
+
+src/ modules/ hiring/ requisitions/ jobs/ candidates/ applications/ interviews/ offers/
+
+plugins/
+  registry/
+  installations/
+  permissions/
+  configuration/
+  execution/
+
+integrations/
+notifications/
+workflows/
+reporting/
+audit/
+
+
+infrastructure/ database/ queues/ storage/ events/ security/
+
+Refine this structure where necessary.
+
+For each module specify:
+
+Files and folders.
+Responsibilities.
+Services.
+Controllers.
+DTOs.
+Entities or models.
+Validation.
+Authorization.
+Tests.
+Dependencies.
+
+Produce implementation-ready TypeScript examples for critical components.
+
+Do not generate the entire application as one enormous code dump.
+
+Build in small, verifiable implementation increments.
+
+Deliverable 11 — Testing and Quality Assurance
+
+Create a comprehensive testing strategy.
+
+Include:
+
+Unit testing.
+Integration testing.
+API testing.
+End-to-end testing.
+Tenant isolation testing.
+Permission testing.
+Plugin contract testing.
+Event processing testing.
+Webhook testing.
+Failure recovery testing.
+Performance testing.
+Security testing.
+Regression testing.
+
+Create measurable acceptance criteria.
+
+Initial proposed targets:
+
+Zero cross-tenant data exposure.
+Every protected API operation enforces authorization.
+Duplicate event delivery does not duplicate business actions.
+Plugin failure does not interrupt core hiring operations.
+Webhook signatures and replay protection are enforced.
+Core API P95 latency below 500 ms under defined pilot load.
+Pilot availability target of 99.5%.
+Documented backup restoration test.
+
+Treat these as targets to verify, not assumed achievements.
+
+Deliverable 12 — 90-Day Development Roadmap
+
+Plan development for one primary developer.
+
+Phase 1: Days 1–15 Product requirements, architecture, data model and plugin contract.
+
+Phase 2: Days 16–30 Hiring Core foundation.
+
+Phase 3: Days 31–45 Plugin infrastructure.
+
+Phase 4: Days 46–60 First operational integration.
+
+Phase 5: Days 61–75 Recruitment workflow completion.
+
+Phase 6: Days 76–90 Security testing, pilot onboarding and release readiness.
+
+For every task specify:
+
+Task ID.
+Description.
+Priority.
+Dependencies.
+Estimated effort.
+Deliverable.
+Acceptance criteria.
+Testing requirements.
+
+Separate must-have tasks from optional tasks.
+
+Include realistic buffers for debugging, integration failures and testing.
+
+Deliverable 13 — Market and Commercial Strategy
+
+Evaluate the positioning of Adm Con Hiring against:
+
+Greenhouse.
+Lever.
+Workable.
+Ashby.
+Zoho Recruit.
+
+Use current, verifiable public information when conducting competitor research.
+
+Clearly distinguish verified facts, assumptions and strategic hypotheses.
+
+Analyze:
+
+Target customers.
+Market positioning.
+Competitive differentiation.
+Recruitment-to-HR continuity.
+Plugin-based purchasing.
+Workflow customization.
+Integration governance.
+Recruitment intelligence.
+Customer acquisition.
+Partnership strategy.
+Switching costs.
+
+Evaluate the following pricing structure:
+
+Hiring Essential: Indicative $99–149/month.
+
+Hiring Professional: Indicative $249–399/month.
+
+Hiring Enterprise: Custom pricing.
+
+Optional plugin subscriptions: Subscription-based or usage-based.
+
+Treat all proposed prices as hypotheses requiring validation.
+
+Produce a commercial validation plan, not just a theoretical pricing recommendation.
+
+Deliverable 14 — Future Platform Architecture
+
+Design the plugin architecture so that it can eventually serve:
+
+Hiring.
+HR Management.
+Finance.
+Projects.
+Workflow.
+Other Adm Con business modules.
+
+Define reusable platform services:
+
+Plugin registry.
+Installation engine.
+Permission framework.
+Billing and entitlements.
+Event infrastructure.
+Integration framework.
+Monitoring.
+Audit.
+Developer SDK.
+
+Avoid building the entire future ecosystem prematurely.
+
+Identify which capabilities should be shared from the beginning and which should remain Hiring-specific.
+
+6. CRITICAL PRODUCT WORKFLOWS
+
+Fully specify the following workflows.
+
+Workflow A — Recruitment requisition
+
+Manager creates requisition → Budget approval → HR approval → Requisition approved → Job created.
+
+Workflow B — Job publication
+
+Recruiter prepares job → Job approval → Careers page publication → Optional external job-board distribution.
+
+Workflow C — Candidate application
+
+Candidate opens vacancy → Submits application → Uploads resume → Privacy notice → Application created → Confirmation notification.
+
+Workflow D — Candidate evaluation
+
+Recruiter reviews → Screens → Shortlists → Requests assessment → Conducts interview → Collects feedback → Hiring decision.
+
+Workflow E — Offer management
+
+Hiring manager selects candidate → Offer approval → Offer generated → Offer sent → Candidate accepts or declines.
+
+Workflow F — Plugin installation
+
+Discover → Review → Authorize → Install → Configure → Validate → Activate → Monitor.
+
+Workflow G — Plugin failure
+
+Integration fails → Record failure → Retry → Notify administrator → Preserve core business operation → Allow manual intervention.
+
+Workflow H — Hiring-to-HR handoff
+
+Candidate hired → Approved employee information transferred → Onboarding initiated → Hiring record retained with appropriate access controls.
+
+For every workflow include:
+
+Actors.
+Preconditions.
+Trigger.
+Steps.
+Business rules.
+Permissions.
+Data changes.
+Events.
+Notifications.
+Exceptions.
+Audit records.
+Completion criteria.
+7. PRODUCT PRIORITIZATION
+
+Use the following priorities:
+
+P0 — Mandatory MVP
+
+Hiring dashboard.
+Requisitions.
+Jobs.
+Careers portal.
+Candidates.
+Applications.
+Recruitment pipeline.
+Basic collaboration.
+Interviews.
+Offers.
+Permissions.
+Notifications.
+Plugin registry.
+Plugin installation.
+Plugin configuration.
+Plugin permissions.
+Event infrastructure.
+First integration.
+Audit.
+
+P1 — Commercial enhancement
+
+Advanced reporting.
+Candidate duplicate detection.
+Job distribution.
+Enhanced scheduling.
+Assessment integration.
+Recruitment automation.
+
+P2 — Expansion
+
+Background verification.
+Video interviewing.
+Advanced analytics.
+Talent sourcing.
+Advanced AI capabilities.
+Onboarding integration.
+
+Do not allow P1 or P2 functionality to delay the mandatory P0 release.
+
+8. WORKING METHOD
+
+Follow these working principles:
+
+Analyze the complete source proposal before producing recommendations.
+Preserve all important business objectives and architectural decisions.
+Identify contradictions, gaps and unresolved assumptions.
+Avoid silently inventing business requirements.
+Clearly label assumptions and recommendations.
+Prefer reusable architecture over unnecessary complexity.
+Prioritize operational reliability and data security.
+Ensure every functional requirement connects to a screen, API, database operation and test case where applicable.
+Maintain consistent naming conventions.
+Use requirement traceability IDs.
+Explain architectural trade-offs.
+Never claim that an implementation has been tested when it has not.
+Never claim current competitor features without evidence.
+Identify decisions requiring human approval.
+Keep the initial implementation practical for one developer.
+9. REQUIRED OUTPUT STRUCTURE
+
+Organize the complete project into the following documentation hierarchy:
+
+Product Vision and Strategy.
+Business Requirements Document.
+Functional Requirements Specification.
+User Roles and Permission Matrix.
+User Journeys and Business Workflows.
+Information Architecture and Screen Inventory.
+UI/UX Specification.
+System Architecture.
+Module Architecture.
+Database Design and ERD.
+Plugin Architecture Specification.
+API Specification.
+Event and Webhook Specification.
+Security and Privacy Specification.
+Integration Specification.
+Technical Implementation Blueprint.
+Testing and QA Strategy.
+DevOps and Deployment Strategy.
+90-Day Development Roadmap.
+Market and Competitive Strategy.
+Commercial and Pricing Strategy.
+Risk Register.
+Acceptance Criteria.
+Future Platform Expansion Strategy.
+
+All documentation must be internally consistent.
+
+10. EXECUTION INSTRUCTIONS
+
+Do not attempt to generate every deliverable simultaneously.
+
+Work in controlled stages.
+
+STAGE 1 — DISCOVERY AND ANALYSIS
+
+Read the complete source proposal.
+
+Produce:
+
+Executive product assessment.
+Requirements inventory.
+Functional scope.
+Architectural assumptions.
+Missing requirements.
+Conflicts and risks.
+Critical product decisions.
+
+STAGE 2 — PRODUCT DEFINITION
+
+Produce:
+
+Product vision.
+BRD.
+FRD.
+User personas.
+User journeys.
+Business workflows.
+Permission matrix.
+MVP feature prioritization.
+
+STAGE 3 — ARCHITECTURE
+
+Produce:
+
+System architecture.
+Module architecture.
+Database architecture.
+Plugin architecture.
+API contracts.
+Event specifications.
+Security architecture.
+
+STAGE 4 — DESIGN
+
+Produce:
+
+Sitemap.
+Navigation.
+Screen inventory.
+UI/UX specifications.
+Core workflow wireframes.
+Plugin marketplace specifications.
+
+STAGE 5 — IMPLEMENTATION
+
+Produce:
+
+Project structure.
+Database migrations.
+Backend implementation plan.
+Frontend implementation plan.
+Plugin implementation.
+Integration implementation.
+Testing implementation.
+
+STAGE 6 — VALIDATION AND LAUNCH
+
+Produce:
+
+QA strategy.
+Security checklist.
+Acceptance testing.
+Pilot implementation.
+Customer feedback framework.
+Commercial launch readiness.
+
+At the end of every stage:
+
+Summarize completed deliverables.
+Identify unresolved decisions.
+Identify dependencies.
+Validate consistency with previous stages.
+Recommend the next stage.
+
+Do not proceed into massive code generation before the product requirements and architecture have been sufficiently defined.
+
+11. FIRST TASK
+
+Begin with STAGE 1 — DISCOVERY AND ANALYSIS.
+
+Analyze the entire Adm Con Hiring proposal supplied below.
+
+Do not merely summarize it.
+
+Identify what should be retained, improved, removed, clarified or deferred.
+
+Pay particular attention to:
+
+The distinction between Hiring Core and optional plugins.
+Multi-tenant architecture.
+Candidate data ownership.
+Plugin security.
+Plugin installation and permission lifecycle.
+Event-driven integration architecture.
+Recruitment-to-HR continuity.
+Solo-developer feasibility.
+Commercial differentiation.
+MVP scope and delivery risks.
+
+Conclude Stage 1 with a prioritized list of architectural and product decisions that must be finalized before implementation.
+
+12. SOURCE DOCUMENT
+
+Use the complete Adm Con Hiring — Product, Architecture & Market Strategy proposal supplied with this prompt as the authoritative starting point.
+
+Preserve its business vision while improving its technical completeness, implementation feasibility and commercial viability.
+
+Do not discard important requirements simply to shorten the output.
+
+FINAL INSTRUCTION:
+
+Think and operate as an enterprise product architect building a real commercial SaaS platform, not as an AI generating a theoretical software proposal.
+
+The ultimate objective is to deliver an implementation-ready Adm Con Hiring platform with a dependable Hiring Core, a secure plugin ecosystem, a coherent user experience and a sustainable commercial model.

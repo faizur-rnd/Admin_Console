@@ -1,0 +1,898 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DASH-02..04 &amp; 09 · Dashboards, KPI &amp; Filters — ADM CON</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd300e3b54f0ee0c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'primary-blue': '#2563EB',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#172554',
+        'light-secondary': '#172554',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F1F5F9',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#166534',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#92400E',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-info-container': '#E0F2FE',
+        'light-on-info-container': '#075985',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#CBD5E1',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E293B',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FBBF24',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#082F49',
+        'dark-info-container': '#0C4A6E',
+        'dark-on-info-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '40px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- SHELL-01 Sidebar -->
+        <div id="mobile-backdrop" hidden onclick="closeMobileNav()" class="fixed inset-0 z-30 bg-black/40 lg:hidden"></div>
+<aside class="fixed lg:static inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-screen transition-transform duration-200 overflow-y-auto" data-mobile-drawer="true">
+      <div>
+        <div class="h-16 px-lg flex items-center gap-md border-b border-light-outline-variant">
+          <span class="w-8 h-8 rounded bg-primary-navy text-light-on-primary flex items-center justify-center font-label text-label-lg">AC</span>
+          <div>
+            <div class="font-title text-title-md text-light-on-surface">ADM CON</div>
+            <div class="font-mono text-mono-sm text-light-on-surface-variant">Enterprise v4.2</div>
+          </div>
+          <button type="button" onclick="closeMobileNav()" aria-label="Close navigation drawer" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant ml-auto shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Main navigation" class="p-md flex flex-col gap-xs">
+          <a href="../dash-01/ExecutiveDashboard.html" class="flex items-center gap-md px-md py-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard &amp; Analytics</span>
+          </a>
+          <a href="#org" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Organization</span>
+          </a>
+          <a href="#iam" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>User Management</span>
+          </a>
+          <a href="#work" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+            <span>Workflows &amp; Tasks</span>
+          </a>
+          <a href="#sec" class="flex items-center gap-md px-md py-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span>Audit &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hidden lg:flex items-center justify-between p-lg border-t border-light-outline-variant">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Screen ID</span>
+        <span id="dash-id-badge" class="font-mono text-mono-sm text-light-primary">DASH-02</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- SHELL-01 Header -->
+      <header class="min-h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-lg lg:px-2xl py-sm flex flex-wrap items-center justify-between gap-md sticky top-0 z-20">
+        <div class="flex items-center gap-md min-w-0">
+          <button type="button" onclick="openMobileNav()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+          <select aria-label="Workspace" class="rounded border border-light-outline-variant bg-light-surface pl-md pr-8 py-xs font-label text-label-lg">
+            <option>Meridian Global HQ</option>
+            <option>EMEA Operations</option>
+            <option>APAC Commercial</option>
+          </select>
+          <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-xs font-body text-body-sm text-light-on-surface-variant">
+            <span>Dashboard &amp; Analytics</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span id="dash-bc" class="font-label text-label-lg text-light-on-surface">Operational Dashboard</span>
+          </nav>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <div class="inline-flex items-center p-0.5 rounded bg-light-surface-container border border-light-outline-variant">
+            <button type="button" onclick="setGlobalRange(&#39;30d&#39;, this)" class="g-range px-sm py-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">30d</button>
+            <button type="button" onclick="setGlobalRange(&#39;90d&#39;, this)" class="g-range px-sm py-xs rounded-sm text-light-on-surface-variant font-label text-label-sm">90d</button>
+            <button type="button" onclick="setGlobalRange(&#39;ytd&#39;, this)" class="g-range px-sm py-xs rounded-sm text-light-on-surface-variant font-label text-label-sm">YTD</button>
+          </div>
+          <button type="button" onclick="switchDash(&#39;dash-09&#39;, &#39;Analytics Filters&#39;)" class="inline-flex items-center gap-xs px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg hover:bg-light-surface">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+            <span>DASH-09 Filters</span>
+          </button>
+          <div class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-sm">EV</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-lg lg:p-2xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Module Sub-navigation + UI State Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Dashboard views">
+            <a href="../dash-01/ExecutiveDashboard.html" class="px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">DASH-01 Executive</a>
+            <button type="button" onclick="switchDash(&#39;dash-02&#39;, &#39;Operational Dashboard&#39;, this)" class="dash-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">DASH-02 Operational</button>
+            <button type="button" onclick="switchDash(&#39;dash-03&#39;, &#39;Personal Dashboard&#39;, this)" class="dash-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">DASH-03 Personal</button>
+            <button type="button" onclick="switchDash(&#39;dash-04&#39;, &#39;KPI Detail · SLA Compliance&#39;, this)" class="dash-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">DASH-04 KPI Detail</button>
+            <a href="../dash-05/ReportsAndScheduling.html?screen=dash-05" class="px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">DASH-05..08 Reports</a>
+            <button type="button" onclick="switchDash(&#39;dash-09&#39;, &#39;Analytics Filters&#39;, this)" class="dash-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">DASH-09 Filters</button>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">State:</span>
+            <select id="ui-state-select" onchange="setUiState(this.value)" aria-label="UI state" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-sm py-xs font-label text-label-sm">
+              <option value="default">Default</option>
+              <option value="loading">Loading</option>
+              <option value="empty">Empty</option>
+              <option value="error">Error</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter Context Bar -->
+        <div id="active-filter-strip" class="flex flex-wrap items-center justify-between gap-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-lg py-sm">
+          <div class="flex flex-wrap items-center gap-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant mr-xs">Active scope:</span>
+            <span id="chip-range" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Date: Last 30 days</span>
+            <span id="chip-dept" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Dept: All Departments</span>
+            <span id="chip-unit" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Unit: Global (All)</span>
+          </div>
+          <button type="button" onclick="resetAllFilters()" class="font-label text-label-sm text-light-primary hover:underline">Reset filters</button>
+        </div>
+
+        <!-- State: Loading -->
+        <section id="state-loading" hidden class="grid grid-cols-1 sm:grid-cols-4 gap-lg">
+          <div class="h-32 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-xl flex flex-col gap-md">
+            <div class="h-4 w-1/2 rounded bg-light-surface-container-high"></div>
+            <div class="h-8 w-1/3 rounded bg-light-surface-container"></div>
+          </div>
+          <div class="h-32 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-xl flex flex-col gap-md">
+            <div class="h-4 w-1/2 rounded bg-light-surface-container-high"></div>
+            <div class="h-8 w-1/3 rounded bg-light-surface-container"></div>
+          </div>
+          <div class="h-32 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-xl flex flex-col gap-md">
+            <div class="h-4 w-1/2 rounded bg-light-surface-container-high"></div>
+            <div class="h-8 w-1/3 rounded bg-light-surface-container"></div>
+          </div>
+          <div class="h-32 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-xl flex flex-col gap-md">
+            <div class="h-4 w-1/2 rounded bg-light-surface-container-high"></div>
+            <div class="h-8 w-1/3 rounded bg-light-surface-container"></div>
+          </div>
+        </section>
+
+        <!-- State: Empty -->
+        <section id="state-empty" hidden class="bg-light-surface-container-lowest border border-dashed border-light-outline rounded-lg p-3xl text-center flex flex-col items-center gap-md">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">analytics</span>
+          <h2 class="font-headline text-headline-md">No analytics data for selected filters</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Broaden the date range or reset department filters to restore metrics.</p>
+          <button type="button" onclick="resetAllFilters(); setUiState(&#39;default&#39;)" class="px-lg py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Reset filters</button>
+        </section>
+
+        <!-- State: Error -->
+        <section id="state-error" hidden class="bg-light-error-container border border-light-error rounded-lg p-xl flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[24px] text-light-on-error-container" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-error-container">Unable to load telemetry stream</h2>
+              <p class="font-body text-body-sm text-light-on-error-container">Analytics warehouse timed out after 5,000ms. Cached snapshot unavailable.</p>
+            </div>
+          </div>
+          <button type="button" onclick="setUiState(&#39;default&#39;); showToast(&#39;Telemetry reconnected&#39;)" class="px-lg py-sm rounded bg-light-error text-light-on-error font-label text-label-lg">Retry connection</button>
+        </section>
+
+        <!-- State: Default Content -->
+        <div id="state-default" class="flex flex-col gap-xl">
+
+          <!-- DASH-02: Operational Dashboard -->
+          <section id="dash-02" class="dash-panel flex flex-col gap-xl">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h1 class="font-headline text-headline-lg">Operational Dashboard</h1>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Live SLA adherence, automation throughput, and exception queue across business units.</p>
+              </div>
+              <div class="flex flex-wrap gap-sm">
+                <a href="../dash-05/ReportsAndScheduling.html?screen=dash-06" class="px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg">Build SLA report</a>
+                <button type="button" onclick="showToast(&#39;Operational snapshot refreshed&#39;)" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Refresh telemetry</button>
+              </div>
+            </div>
+
+            <!-- 4 Clickable Operational KPIs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+              <button type="button" onclick="openKpi(&#39;sla&#39;, &#39;DASH-02&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl hover:border-light-primary transition-colors flex flex-col justify-between gap-sm">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Workflow SLA Compliance</div>
+                <div class="flex items-center justify-between mt-xs">
+                  <span class="font-display text-display-lg tabular-nums">99.4%</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>+0.6%
+                  </span>
+                </div>
+                <div class="font-label text-label-sm text-light-primary pt-xs border-t border-light-outline-variant">View KPI detail →</div>
+              </button>
+              <button type="button" onclick="openKpi(&#39;cycle&#39;, &#39;DASH-02&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl hover:border-light-primary transition-colors flex flex-col justify-between gap-sm">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Avg Approval Cycle</div>
+                <div class="flex items-center justify-between mt-xs">
+                  <span class="font-display text-display-lg tabular-nums">3.2h</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_down</span>-18%
+                  </span>
+                </div>
+                <div class="font-label text-label-sm text-light-primary pt-xs border-t border-light-outline-variant">View KPI detail →</div>
+              </button>
+              <button type="button" onclick="openKpi(&#39;failures&#39;, &#39;DASH-02&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl hover:border-light-primary transition-colors flex flex-col justify-between gap-sm">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Failed Automations (24h)</div>
+                <div class="flex items-center justify-between mt-xs">
+                  <span class="font-display text-display-lg tabular-nums">2</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>Retry queued
+                  </span>
+                </div>
+                <div class="font-label text-label-sm text-light-primary pt-xs border-t border-light-outline-variant">View KPI detail →</div>
+              </button>
+              <button type="button" onclick="openKpi(&#39;throughput&#39;, &#39;DASH-02&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl hover:border-light-primary transition-colors flex flex-col justify-between gap-sm">
+                <div class="font-label text-label-sm text-light-on-surface-variant">API Throughput</div>
+                <div class="flex items-center justify-between mt-xs">
+                  <span class="font-display text-display-lg tabular-nums">48.2k</span>
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-info-container text-light-on-info-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Normal
+                  </span>
+                </div>
+                <div class="font-label text-label-sm text-light-primary pt-xs border-t border-light-outline-variant">View KPI detail →</div>
+              </button>
+            </div>
+
+            <!-- Operational Chart + Department SLA Summary -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+              <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h2 class="font-headline text-headline-md">Operational Run Volume vs. Exceptions</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Daily workflow executions compared against SLA exceptions</p>
+                  </div>
+                  <div class="flex items-center gap-md font-label text-label-sm text-light-on-surface-variant">
+                    <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>Runs</span>
+                    <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-light-warning"></span>Exceptions</span>
+                  </div>
+                </div>
+                <svg viewBox="0 0 640 160" class="w-full h-40" role="img" aria-label="Operational run volume and exceptions chart">
+                  <line x1="0" y1="40" x2="640" y2="40" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="0" y1="90" x2="640" y2="90" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="0" y1="140" x2="640" y2="140" stroke="#E2E8F0" stroke-width="1"></line>
+                  <path d="M 16 118 L 120 96 L 240 82 L 360 66 L 480 54 L 624 34" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"></path>
+                  <path d="M 16 134 L 120 130 L 240 136 L 360 124 L 480 132 L 624 134" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"></path>
+                  <text x="16" y="156" fill="#5B697E" font-size="11">Mon</text>
+                  <text x="140" y="156" fill="#5B697E" font-size="11">Tue</text>
+                  <text x="260" y="156" fill="#5B697E" font-size="11">Wed</text>
+                  <text x="380" y="156" fill="#5B697E" font-size="11">Thu</text>
+                  <text x="500" y="156" fill="#5B697E" font-size="11">Fri</text>
+                  <text x="600" y="156" fill="#5B697E" font-size="11">Today</text>
+                </svg>
+              </div>
+
+              <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+                <h2 class="font-headline text-headline-md">Department SLA Performance</h2>
+                <div class="flex flex-col gap-sm">
+                  <div class="p-md rounded bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                    <div>
+                      <div class="font-title text-title-md">Finance Ops</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">412 completed · 99.8% on time</div>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Nominal</span>
+                  </div>
+                  <div class="p-md rounded bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                    <div>
+                      <div class="font-title text-title-md">Procurement</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">289 completed · 98.9% on time</div>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">2 Escalated</span>
+                  </div>
+                  <div class="p-md rounded bg-light-surface border border-light-outline-variant flex items-center justify-between">
+                    <div>
+                      <div class="font-title text-title-md">Legal &amp; Risk</div>
+                      <div class="font-body text-body-sm text-light-on-surface-variant">164 completed · 99.4% on time</div>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Nominal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pending Approvals & Exceptions + Operational Activity Timeline -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+              <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+                <div class="p-lg border-b border-light-outline-variant flex items-center justify-between">
+                  <h2 class="font-headline text-headline-md">Pending Approvals &amp; Exceptions</h2>
+                  <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">3 Actionable</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                      <tr>
+                        <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase">Item</th>
+                        <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase">Department</th>
+                        <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                        <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right">Next Action</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-outline-variant">
+                      <tr class="hover:bg-light-surface">
+                        <td class="px-lg py-md">
+                          <div class="font-body text-body-md">APR-2041 · Cloud Renewal ($48k)</div>
+                          <div class="font-mono text-mono-sm text-light-on-surface-variant">SLA: 22h remaining</div>
+                        </td>
+                        <td class="px-lg py-md font-body text-body-sm">Finance Ops</td>
+                        <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Pending</span></td>
+                        <td class="px-lg py-md text-right"><button type="button" onclick="showToast(&#39;APR-2041 approved&#39;)" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">Approve</button></td>
+                      </tr>
+                      <tr class="hover:bg-light-surface">
+                        <td class="px-lg py-md">
+                          <div class="font-body text-body-md">RUN-8812 · NetSuite ERP Sync</div>
+                          <div class="font-mono text-mono-sm text-light-on-surface-variant">Step 4 timeout · 14m ago</div>
+                        </td>
+                        <td class="px-lg py-md font-body text-body-sm">Procurement</td>
+                        <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Failed</span></td>
+                        <td class="px-lg py-md text-right"><button type="button" onclick="showToast(&#39;RUN-8812 retry queued&#39;)" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-sm">Retry step</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+                <h2 class="font-headline text-headline-md">Operational Activity &amp; Alerts</h2>
+                <ul class="divide-y divide-light-outline-variant">
+                  <li class="py-sm flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-on-warning-container mt-0.5" aria-hidden="true">warning</span>
+                    <div>
+                      <div class="font-body text-body-sm"><strong>Alert:</strong> NetSuite webhook latency above 2.5s threshold</div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">14m ago · Auto-retry enabled</div>
+                    </div>
+                  </li>
+                  <li class="py-sm flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-on-success-container mt-0.5" aria-hidden="true">check_circle</span>
+                    <div>
+                      <div class="font-body text-body-sm"><strong>Marcus Chen</strong> approved Stage 1 of APR-2041</div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">1h ago · Procurement</div>
+                    </div>
+                  </li>
+                  <li class="py-sm flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-info mt-0.5" aria-hidden="true">schedule_send</span>
+                    <div>
+                      <div class="font-body text-body-sm">Monthly Department SLA Export delivered to Finance Ops</div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">Today, 08:00 UTC</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- DASH-03: Personal Dashboard -->
+          <section id="dash-03" hidden class="dash-panel flex flex-col gap-xl">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <h1 class="font-headline text-headline-lg">Personal Dashboard · Elena Vance</h1>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Your assigned tasks, pending sign-offs, and personal activity across Meridian Global HQ.</p>
+              </div>
+              <div class="flex flex-wrap gap-sm">
+                <a href="../dash-05/ReportsAndScheduling.html?screen=dash-06" class="px-md py-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg">New report</a>
+                <button type="button" onclick="showToast(&#39;Personal digest exported&#39;)" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg">Export my summary</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+              <button type="button" onclick="openKpi(&#39;tasks_personal&#39;, &#39;DASH-03&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-xl">
+                <div class="font-label text-label-sm text-light-on-surface-variant">My Pending Tasks</div>
+                <div class="flex items-baseline justify-between mt-sm">
+                  <span class="font-display text-display-lg tabular-nums">5</span>
+                  <span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">2 due today</span>
+                </div>
+              </button>
+              <button type="button" onclick="openKpi(&#39;approvals&#39;, &#39;DASH-03&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-xl">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Approvals Assigned to Me</div>
+                <div class="flex items-baseline justify-between mt-sm">
+                  <span class="font-display text-display-lg tabular-nums">3</span>
+                  <span class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">SLA &lt; 24h</span>
+                </div>
+              </button>
+              <button type="button" onclick="openKpi(&#39;sla&#39;, &#39;DASH-03&#39;)" class="text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-xl">
+                <div class="font-label text-label-sm text-light-on-surface-variant">Completed This Week</div>
+                <div class="flex items-baseline justify-between mt-sm">
+                  <span class="font-display text-display-lg tabular-nums">19</span>
+                  <span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">100% on time</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+              <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+                <h2 class="font-headline text-headline-md">My Priority Queue</h2>
+                <div class="divide-y divide-light-outline-variant">
+                  <div class="py-md flex flex-wrap items-center justify-between gap-sm">
+                    <div>
+                      <div class="font-body text-body-md">Sign off Q4 Vendor Onboarding Policy (REQ-4092)</div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">Due Today, 17:00 · Procurement</div>
+                    </div>
+                    <button type="button" onclick="showToast(&#39;Opened REQ-4092 for review&#39;)" class="px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">Review</button>
+                  </div>
+                  <div class="py-md flex flex-wrap items-center justify-between gap-sm">
+                    <div>
+                      <div class="font-body text-body-md">Verify EMEA Audit Role Elevation (REQ-4088)</div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">Due Tomorrow · Legal &amp; Risk</div>
+                    </div>
+                    <button type="button" onclick="showToast(&#39;Opened REQ-4088&#39;)" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-sm">Open</button>
+                  </div>
+                  <div class="py-md flex flex-wrap items-center justify-between gap-sm">
+                    <div>
+                      <div class="font-body text-body-md">Review Admin Role Policy Audit (TASK-412)</div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">In Review · Audit &amp; Security</div>
+                    </div>
+                    <button type="button" onclick="showToast(&#39;TASK-412 marked complete&#39;)" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-sm">Complete</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-md">
+                <h2 class="font-headline text-headline-md">Personal Activity &amp; Alerts</h2>
+                <ul class="divide-y divide-light-outline-variant">
+                  <li class="py-sm flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-on-warning-container mt-0.5" aria-hidden="true">notifications_active</span>
+                    <div>
+                      <div class="font-body text-body-sm"><strong>Reminder:</strong> REQ-4092 SLA expires in 4 hours</div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">Today, 13:00</div>
+                    </div>
+                  </li>
+                  <li class="py-sm flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-on-success-container mt-0.5" aria-hidden="true">task_alt</span>
+                    <div>
+                      <div class="font-body text-body-sm">You completed <strong>Q4 SOC2 Control Sign-off</strong></div>
+                      <div class="font-mono text-mono-sm text-light-on-surface-variant">Yesterday, 16:40</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- DASH-04: Reusable KPI Detail -->
+          <section id="dash-04" hidden class="dash-panel flex flex-col gap-xl">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex flex-wrap items-start justify-between gap-md pb-md border-b border-light-outline-variant">
+                <div>
+                  <span class="font-mono text-mono-sm text-light-primary">DASH-04 · KPI DRILL-DOWN</span>
+                  <h1 id="kpi-det-title" class="font-headline text-headline-lg mt-xs">Workflow SLA Compliance — 99.4%</h1>
+                  <p id="kpi-det-def" class="font-body text-body-sm text-light-on-surface-variant mt-xs">Percentage of automated and human-approved workflow runs completed within defined SLA thresholds.</p>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <a id="kpi-back-exec" hidden href="../dash-01/ExecutiveDashboard.html" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-lg flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                    <span>Back to Executive (DASH-01)</span>
+                  </a>
+                  <button id="kpi-back-btn" type="button" onclick="goBackFromKpi()" class="px-md py-xs rounded border border-light-outline-variant font-label text-label-lg flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                    <span id="kpi-back-label">Back to Operational</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- KPI Summary Strip -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-md">
+                <div class="p-md rounded bg-light-surface border border-light-outline-variant">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Current Value</div>
+                  <div id="kpi-det-val" class="font-headline text-headline-lg tabular-nums mt-xs">99.4%</div>
+                </div>
+                <div class="p-md rounded bg-light-surface border border-light-outline-variant">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Target Benchmark</div>
+                  <div id="kpi-det-target" class="font-headline text-headline-lg tabular-nums mt-xs">99.0%</div>
+                </div>
+                <div class="p-md rounded bg-light-surface border border-light-outline-variant">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Period Variance</div>
+                  <div id="kpi-det-trend" class="font-headline text-headline-lg text-light-on-success-container tabular-nums mt-xs">+0.6%</div>
+                </div>
+                <div class="p-md rounded bg-light-surface border border-light-outline-variant">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">Active Date Scope</div>
+                  <div id="kpi-det-range" class="font-headline text-headline-md mt-xs">Last 30 days</div>
+                </div>
+              </div>
+
+              <!-- Time-Series Chart with Target Benchmark -->
+              <div class="p-lg rounded border border-light-outline-variant bg-light-surface">
+                <div class="flex items-center justify-between mb-sm">
+                  <span class="font-title text-title-md">Historical Trend vs. Benchmark</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Dashed line = Target</span>
+                </div>
+                <svg viewBox="0 0 640 160" class="w-full h-40" role="img" aria-label="KPI historical trend chart">
+                  <line x1="0" y1="40" x2="640" y2="40" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="0" y1="80" x2="640" y2="80" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"></line>
+                  <line x1="0" y1="120" x2="640" y2="120" stroke="#E2E8F0" stroke-width="1"></line>
+                  <path id="kpi-det-path" d="M 16 112 L 120 96 L 240 88 L 360 64 L 480 52 L 624 32" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+
+              <!-- Department Breakdown Table -->
+              <div class="overflow-x-auto border border-light-outline-variant rounded-lg">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container border-b border-light-outline-variant">
+                    <tr>
+                      <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase">Department</th>
+                      <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase">Current</th>
+                      <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase">Target</th>
+                      <th class="px-lg py-sm font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="px-lg py-md font-body text-body-md">Finance &amp; Treasury</td>
+                      <td class="px-lg py-md font-mono text-mono-sm tabular-nums">99.8%</td>
+                      <td class="px-lg py-md font-mono text-mono-sm tabular-nums">99.0%</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">Above target</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-lg py-md font-body text-body-md">Procurement &amp; Vendors</td>
+                      <td class="px-lg py-md font-mono text-mono-sm tabular-nums">98.9%</td>
+                      <td class="px-lg py-md font-mono text-mono-sm tabular-nums">99.0%</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">Watch</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-lg py-md font-body text-body-md">Legal &amp; Risk</td>
+                      <td class="px-lg py-md font-mono text-mono-sm tabular-nums">99.4%</td>
+                      <td class="px-lg py-md font-mono text-mono-sm tabular-nums">99.0%</td>
+                      <td class="px-lg py-md"><span class="px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">On target</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- DASH-09: Analytics Filters -->
+          <section id="dash-09" hidden class="dash-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-xl flex flex-col gap-xl">
+            <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-outline-variant">
+              <div>
+                <span class="font-mono text-mono-sm text-light-primary">DASH-09 · GLOBAL ANALYTICS FILTERS</span>
+                <h1 class="font-headline text-headline-lg mt-xs">Filter Analytics Scope</h1>
+              </div>
+              <span id="filter-impact" class="px-md py-xs rounded-full bg-light-info-container text-light-on-info-container font-label text-label-sm">Showing 24 of 24 business units</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label for="f-range" class="font-label text-label-lg">Date range</label>
+                <select id="f-range" onchange="previewFilterImpact()" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-sm">
+                  <option value="Last 30 days">Last 30 days</option>
+                  <option value="Last 90 days">Last 90 days</option>
+                  <option value="Year to date">Year to date</option>
+                  <option value="Q4 2026">Q4 2026</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="f-dept" class="font-label text-label-lg">Department</label>
+                <select id="f-dept" onchange="previewFilterImpact()" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-sm">
+                  <option value="All Departments">All Departments</option>
+                  <option value="Finance Ops">Finance Ops</option>
+                  <option value="Procurement">Procurement</option>
+                  <option value="Legal &amp; Risk">Legal &amp; Risk</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="f-unit" class="font-label text-label-lg">Business unit</label>
+                <select id="f-unit" onchange="previewFilterImpact()" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-sm">
+                  <option value="Global (All)">Global (All)</option>
+                  <option value="North America">North America</option>
+                  <option value="EMEA">EMEA</option>
+                  <option value="APAC">APAC</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="f-status" class="font-label text-label-lg">SLA Status</label>
+                <select id="f-status" onchange="previewFilterImpact()" class="rounded border border-light-outline-variant pl-md pr-8 py-sm font-body text-body-sm">
+                  <option value="All Statuses">All Statuses</option>
+                  <option value="Nominal">Nominal</option>
+                  <option value="Watch">Watch / Escalated</option>
+                  <option value="Failed">Failed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-light-outline-variant">
+              <button type="button" onclick="resetAllFilters()" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Clear / Reset</button>
+              <div class="flex gap-sm">
+                <button type="button" onclick="switchDash(&#39;dash-02&#39;, &#39;Operational Dashboard&#39;)" class="px-lg py-sm rounded border border-light-outline-variant font-label text-label-lg">Cancel</button>
+                <button type="button" onclick="applyAnalyticsFilters()" class="px-xl py-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply filters</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" hidden class="fixed bottom-4 right-4 bg-light-inverse-surface text-light-inverse-on-surface px-lg py-sm rounded font-label text-label-lg z-50"></div>
+
+  <script>
+    let originScreen = 'DASH-02';
+    let currentRange = '30d';
+
+    const KPI_DATA = {
+      users: { title: 'Total Users — 1,428', def: 'Active provisioned enterprise seats across all 24 business units.', val: '1,428', target: '1,400', trend: '+4.2%', path: 'M 16 130 L 120 116 L 240 100 L 360 88 L 480 68 L 624 46' },
+      teams: { title: 'Active Teams — 38', def: 'Operational teams with active workflow and approval routing.', val: '38', target: '36', trend: '+2 this mo', path: 'M 16 124 L 120 114 L 240 108 L 360 96 L 480 80 L 624 60' },
+      approvals: { title: 'Pending Approvals — 7', def: 'Requests currently awaiting executive or VP-level sign-off.', val: '7', target: '< 10', trend: '3 urgent', path: 'M 16 70 L 120 82 L 240 60 L 360 94 L 480 80 L 624 88' },
+      workflows: { title: 'Active Workflows — 114', def: 'Published automations actively processing events in production.', val: '114', target: '100', trend: '+11.8%', path: 'M 16 138 L 120 120 L 240 102 L 360 82 L 480 60 L 624 38' },
+      sla: { title: 'Workflow SLA Compliance — 99.4%', def: 'Percentage of automated and human-approved workflow runs completed within defined SLA thresholds.', val: '99.4%', target: '99.0%', trend: '+0.6%', path: 'M 16 112 L 120 96 L 240 88 L 360 64 L 480 52 L 624 32' },
+      cycle: { title: 'Avg Approval Cycle — 3.2h', def: 'Median elapsed time from request submission to final approval decision.', val: '3.2h', target: '4.0h', trend: '-18%', path: 'M 16 40 L 120 56 L 240 68 L 360 84 L 480 96 L 624 110' },
+      failures: { title: 'Failed Automations (24h) — 2', def: 'Workflow steps that entered retry or error state in the last 24 hours.', val: '2', target: '0', trend: 'Retry queued', path: 'M 16 120 L 120 108 L 240 128 L 360 116 L 480 126 L 624 122' },
+      throughput: { title: 'API Throughput — 48.2k', def: 'Total webhook and ERP integration calls processed per 24-hour window.', val: '48.2k', target: '45.0k', trend: '+7.1%', path: 'M 16 134 L 120 112 L 240 96 L 360 74 L 480 54 L 624 34' },
+      tasks_personal: { title: 'My Pending Tasks — 5', def: 'Operational tasks assigned directly to Elena Vance across active workflows.', val: '5', target: '< 8', trend: '2 due today', path: 'M 16 90 L 120 82 L 240 96 L 360 76 L 480 88 L 624 94' }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+    }
+
+    function switchDash(id, title, btn) {
+      document.querySelectorAll('.dash-panel').forEach(p => p.hidden = true);
+      document.getElementById(id).hidden = false;
+      document.getElementById('dash-id-badge').textContent = id.toUpperCase();
+      document.getElementById('dash-bc').textContent = title;
+      document.querySelectorAll('.dash-tab').forEach(t => {
+        t.className = 'dash-tab px-md py-xs rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg';
+      });
+      if (btn) {
+        btn.className = 'dash-tab px-md py-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg';
+      }
+    }
+
+    function openKpi(key, from) {
+      originScreen = from || 'DASH-02';
+      const data = KPI_DATA[key] || KPI_DATA.sla;
+      document.getElementById('kpi-det-title').textContent = data.title;
+      document.getElementById('kpi-det-def').textContent = data.def;
+      document.getElementById('kpi-det-val').textContent = data.val;
+      document.getElementById('kpi-det-target').textContent = data.target;
+      document.getElementById('kpi-det-trend').textContent = data.trend;
+      document.getElementById('kpi-det-range').textContent = currentRange === 'ytd' ? 'Year to date' : ('Last ' + currentRange);
+      document.getElementById('kpi-det-path').setAttribute('d', data.path);
+      const isFromExec = originScreen === 'DASH-01';
+      document.getElementById('kpi-back-exec').hidden = !isFromExec;
+      document.getElementById('kpi-back-btn').hidden = isFromExec;
+      document.getElementById('kpi-back-label').textContent = originScreen === 'DASH-03' ? 'Back to Personal (DASH-03)' : 'Back to Operational (DASH-02)';
+      switchDash('dash-04', 'KPI Detail · ' + data.title.split(' — ')[0]);
+    }
+
+    function goBackFromKpi() {
+      if (originScreen === 'DASH-03') {
+        switchDash('dash-03', 'Personal Dashboard');
+      } else {
+        switchDash('dash-02', 'Operational Dashboard');
+      }
+    }
+
+    function setGlobalRange(range, btn) {
+      currentRange = range;
+      document.querySelectorAll('.g-range').forEach(b => {
+        b.className = 'g-range px-sm py-xs rounded-sm text-light-on-surface-variant font-label text-label-sm';
+      });
+      if (btn) btn.className = 'g-range px-sm py-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm';
+      const label = range === 'ytd' ? 'Year to date' : ('Last ' + range);
+      document.getElementById('chip-range').textContent = 'Date: ' + label;
+      document.getElementById('kpi-det-range').textContent = label;
+      showToast('Date scope updated to ' + label);
+    }
+
+    function previewFilterImpact() {
+      const dept = document.getElementById('f-dept').value;
+      const unit = document.getElementById('f-unit').value;
+      const count = (dept === 'All Departments' ? 24 : 6) - (unit === 'Global (All)' ? 0 : 2);
+      document.getElementById('filter-impact').textContent = 'Showing ' + Math.max(2, count) + ' of 24 business units';
+    }
+
+    function applyAnalyticsFilters() {
+      const range = document.getElementById('f-range').value;
+      const dept = document.getElementById('f-dept').value;
+      const unit = document.getElementById('f-unit').value;
+      document.getElementById('chip-range').textContent = 'Date: ' + range;
+      document.getElementById('chip-dept').textContent = 'Dept: ' + dept;
+      document.getElementById('chip-unit').textContent = 'Unit: ' + unit;
+      switchDash('dash-02', 'Operational Dashboard');
+      showToast('Analytics filters applied');
+    }
+
+    function resetAllFilters() {
+      document.getElementById('f-range').value = 'Last 30 days';
+      document.getElementById('f-dept').value = 'All Departments';
+      document.getElementById('f-unit').value = 'Global (All)';
+      document.getElementById('f-status').value = 'All Statuses';
+      document.getElementById('chip-range').textContent = 'Date: Last 30 days';
+      document.getElementById('chip-dept').textContent = 'Dept: All Departments';
+      document.getElementById('chip-unit').textContent = 'Unit: Global (All)';
+      previewFilterImpact();
+      showToast('Filters reset to default');
+    }
+
+    function setUiState(state) {
+      ['default', 'loading', 'empty', 'error'].forEach(s => {
+        document.getElementById('state-' + s).hidden = (s !== state);
+      });
+      document.getElementById('ui-state-select').value = state;
+    }
+
+    // Hydrate from URL params for seamless cross-screen drill-downs
+    (function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const screen = params.get('screen');
+      const kpi = params.get('kpi');
+      const range = params.get('range');
+      const from = params.get('from');
+      if (range) setGlobalRange(range);
+      if (screen === 'dash-04' && kpi) {
+        openKpi(kpi, from || 'DASH-01');
+      } else if (screen === 'dash-03') {
+        switchDash('dash-03', 'Personal Dashboard');
+      } else if (screen === 'dash-09') {
+        switchDash('dash-09', 'Analytics Filters');
+      }
+    })();
+  </script>
+
+  <script>
+    function openMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.hidden = false;
+    }
+    function closeMobileNav() {
+      const aside = document.querySelector('aside[data-mobile-drawer="true"]');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (aside) aside.classList.add('-translate-x-full');
+      if (backdrop) backdrop.hidden = true;
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+  </script>
+
+
+</body></html>
